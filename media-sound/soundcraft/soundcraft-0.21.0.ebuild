@@ -15,22 +15,29 @@ CRATES="
 	adler2@2.0.1
 	ahash@0.8.12
 	aho-corasick@1.1.5
+	aligned-vec@0.6.4
+	aligned@0.4.3
 	allocator-api2@0.2.21
 	alsa-sys@0.4.0
 	alsa@0.11.0
 	android-activity@0.6.1
+	android-build@0.1.4
 	android-properties@0.2.2
 	android_system_properties@0.1.6
+	annotate-snippets@0.11.5
 	anstream@1.0.0
 	anstyle-parse@1.0.0
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
 	anstyle@1.0.14
 	anyhow@1.0.104
+	arbitrary@1.5.0
 	arboard@3.7.0
+	arg_enum_proc_macro@0.3.4
 	arrayref@0.3.9
 	arrayvec@0.7.8
 	as-raw-xcb-connection@1.0.1
+	as-slice@0.2.1
 	ash@0.38.0+1.3.281
 	asio-sys@0.4.0
 	async-broadcast@0.7.2
@@ -48,6 +55,8 @@ CRATES="
 	atspi-proxies@0.13.0
 	atspi@0.29.0
 	autocfg@1.5.1
+	av-scenechange@0.14.1
+	av1-grain@0.2.5
 	base64@0.23.1
 	bindgen@0.72.1
 	bit-set@0.10.0
@@ -56,23 +65,30 @@ CRATES="
 	bit-vec@0.9.1
 	bitflags@1.3.2
 	bitflags@2.13.2
+	bitstream-io@4.10.0
 	block-buffer@0.10.4
 	block2@0.5.1
 	block2@0.6.2
+	block@0.1.6
 	blocking@1.7.0
 	borsh-derive@1.8.1
 	borsh@1.8.1
+	built@0.8.1
 	bumpalo@3.20.3
 	bytemuck@1.25.2
 	bytemuck_derive@1.12.1
 	byteorder-lite@0.1.0
 	bytes@1.12.1
+	calendrical_calculations@0.2.4
 	calloop-wayland-source@0.3.0
 	calloop-wayland-source@0.4.1
 	calloop@0.13.0
 	calloop@0.14.5
 	cc@1.10.0
+	cesu8@1.1.0
 	cexpr@0.6.0
+	cfb@0.15.0
+	cfg-expr@0.20.11
 	cfg-if@1.0.5
 	cfg_aliases@0.2.2
 	cgl@0.3.2
@@ -95,13 +111,18 @@ CRATES="
 	com-scrape-types@0.1.1
 	combine@4.6.9
 	concurrent-queue@2.5.0
+	cookie-factory@0.3.3
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	core-foundation@0.9.4
 	core-graphics-types@0.1.3
+	core-graphics2@0.6.1
 	core-graphics@0.23.2
 	core_detect@1.0.0
+	core_maths@0.1.1
 	coreaudio-rs@0.14.2
+	coremidi-sys@3.2.1
+	coremidi@0.9.2
 	cpal@0.18.2
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
@@ -114,23 +135,37 @@ CRATES="
 	crypto-common@0.1.7
 	cursor-icon@1.2.0
 	dasp_sample@0.11.0
+	data-url@0.3.2
 	deranged@0.5.9
 	dify@0.8.0
 	digest@0.10.7
+	dirs-sys@0.5.0
+	dirs@7.0.0
 	dispatch2@0.3.1
 	dispatch@0.2.0
 	displaydoc@0.2.7
 	dlib@0.5.3
+	dlopen2@0.9.0
 	document-features@0.2.12
 	downcast-rs@1.2.1
 	dpi@0.1.2
+	drm-ffi@0.9.1
+	drm-fourcc@2.2.0
+	drm-sys@0.8.1
+	drm@0.14.1
+	drm@0.15.0
 	dunce@1.0.5
 	either@1.19.0
+	embedded-io@0.4.0
+	embedded-io@0.6.1
+	encoding_rs@0.8.44
 	endi@1.1.1
 	enum-map-derive@1.0.1
 	enum-map@3.1.0
 	enumflags2@0.7.12
 	enumflags2_derive@0.7.12
+	equator-macro@0.4.2
+	equator@0.4.2
 	equivalent@1.0.3
 	errno@0.3.14
 	error-code@3.4.0
@@ -147,6 +182,7 @@ CRATES="
 	fixed_decimal@0.7.3
 	fixedbitset@0.5.7
 	flate2@1.1.10
+	float-cmp@0.9.0
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
@@ -162,12 +198,15 @@ CRATES="
 	futures-macro@0.3.34
 	futures-task@0.3.34
 	futures-util@0.3.34
+	gbm-sys@0.4.0
+	gbm@0.18.0
 	generic-array@0.14.7
 	gethostname@1.1.0
 	getopts@0.2.24
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
+	gl@0.14.0
 	gl_generator@0.14.0
 	glifo@0.3.0
 	glob@0.3.4
@@ -181,6 +220,7 @@ CRATES="
 	guillotiere@0.7.0
 	half@2.7.1
 	harfrust@0.12.0
+	harfrust@0.13.3
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
@@ -189,7 +229,12 @@ CRATES="
 	hex@0.4.3
 	http@1.5.0
 	httparse@1.10.1
+	iana-time-zone-haiku@0.1.2
+	iana-time-zone@0.1.65
+	icu_calendar@2.3.0
+	icu_collator@2.3.1
 	icu_collections@2.3.0
+	icu_datetime@2.3.0
 	icu_decimal@2.3.0
 	icu_locale_core@2.3.0
 	icu_locale_fallback@2.3.0
@@ -203,20 +248,28 @@ CRATES="
 	icu_provider@2.3.1
 	icu_provider_adapters@2.3.0
 	icu_provider_blob@2.3.0
+	icu_time@2.3.0
 	idna@1.1.0
 	idna_adapter@1.2.2
 	image@0.25.10
+	imagesize@0.15.0
 	indexmap@2.14.2
+	interpolate_name@0.2.4
+	inventory@0.3.25
 	is-docker@0.2.0
 	is-wsl@0.4.0
 	is_terminal_polyfill@1.70.2
 	itertools@0.13.0
+	itertools@0.14.0
 	itertools@0.15.0
 	itoa@1.0.18
+	java-locator@0.1.9
 	jni-macros@0.22.4
+	jni-min-helper@0.3.4
 	jni-sys-macros@0.4.1
 	jni-sys@0.3.1
 	jni-sys@0.4.1
+	jni@0.21.1
 	jni@0.22.4
 	jobserver@0.1.35
 	js-sys@0.3.106
@@ -227,39 +280,54 @@ CRATES="
 	kurbo@0.13.1
 	lazy_static@1.5.1
 	libc@0.2.191
+	libfuzzer-sys@0.4.13
+	libloading@0.7.4
 	libloading@0.8.9
 	libloading@0.9.0
 	libm@0.2.16
 	libredox@0.1.25
+	libspa-sys@0.10.1
+	libspa@0.10.1
+	libwayshot-xcap@0.3.3
 	linebender_resource_handle@0.1.1
+	linesweeper@0.5.0
 	linux-raw-sys@0.12.1
 	linux-raw-sys@0.4.15
+	linux-raw-sys@0.9.4
 	litemap@0.8.3
 	litrs@1.0.1
 	lock_api@0.4.14
 	log@0.4.34
 	mach2@0.6.0
+	maybe-rayon@0.1.1
 	memchr@2.8.3
 	memmap2@0.9.12
 	memoffset@0.9.1
+	midir@0.11.1
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
 	moxcms@0.8.1
 	muda@0.21.2
+	multiversion_no_op@1.0.0
 	naga-types@30.0.1
 	naga@30.0.1
 	ndk-context@0.1.1
 	ndk-sys@0.6.0+11769913
 	ndk@0.9.0
+	new_debug_unreachable@1.0.6
 	nix@0.31.3
+	no_std_io2@0.9.4
 	nohash-hasher@0.2.0
 	nom@7.1.3
 	nom@8.0.0
+	noop_proc_macro@0.3.0
+	num-bigint@0.4.8
 	num-complex@0.4.6
 	num-conv@0.2.2
 	num-derive@0.4.2
 	num-integer@0.1.47
+	num-rational@0.4.2
 	num-traits@0.2.19
 	num_enum@0.7.6
 	num_enum_derive@0.7.6
@@ -267,21 +335,30 @@ CRATES="
 	objc2-app-kit@0.2.2
 	objc2-app-kit@0.3.2
 	objc2-audio-toolbox@0.3.2
+	objc2-av-foundation@0.3.2
 	objc2-avf-audio@0.3.2
 	objc2-cloud-kit@0.2.2
+	objc2-cloud-kit@0.3.2
 	objc2-contacts@0.2.2
 	objc2-core-audio-types@0.3.2
 	objc2-core-audio@0.3.2
 	objc2-core-data@0.2.2
+	objc2-core-data@0.3.2
 	objc2-core-foundation@0.3.2
 	objc2-core-graphics@0.3.2
 	objc2-core-image@0.2.2
+	objc2-core-image@0.3.2
 	objc2-core-location@0.2.2
+	objc2-core-media@0.3.2
+	objc2-core-text@0.3.2
+	objc2-core-video@0.3.2
 	objc2-encode@4.1.0
 	objc2-foundation@0.2.2
 	objc2-foundation@0.3.2
+	objc2-image-io@0.3.2
 	objc2-io-surface@0.3.2
 	objc2-link-presentation@0.2.2
+	objc2-media-toolbox@0.3.2
 	objc2-metal@0.2.2
 	objc2-metal@0.3.2
 	objc2-quartz-core@0.2.2
@@ -297,6 +374,7 @@ CRATES="
 	once_cell_polyfill@1.70.2
 	open@5.4.5
 	openssl-probe@0.2.1
+	option-ext@0.2.0
 	orbclient@0.3.55
 	ordered-float@5.5.1
 	ordered-stream@0.2.0
@@ -304,6 +382,8 @@ CRATES="
 	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
+	paste@1.0.15
+	pastey@0.1.1
 	peniko@0.6.1
 	percent-encoding@2.3.2
 	petgraph@0.8.3
@@ -311,10 +391,13 @@ CRATES="
 	phf_generator@0.14.0
 	phf_macros@0.14.0
 	phf_shared@0.14.0
+	pico-args@0.5.0
 	pin-project-internal@1.1.13
 	pin-project-lite@0.2.17
 	pin-project@1.1.13
 	piper@0.2.5
+	pipewire-sys@0.10.1
+	pipewire@0.10.1
 	pkg-config@0.3.34
 	plain@0.2.3
 	plist@1.10.3
@@ -328,11 +411,14 @@ CRATES="
 	postcard@1.1.3
 	potential_utf@0.1.6
 	powerfmt@0.2.1
+	ppv-lite86@0.2.21
 	presser@0.3.1
 	prettyplease@0.2.37
 	primal-check@0.3.4
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.107
+	process_path@0.1.4
+	profiling-procmacros@1.0.18
 	profiling@1.0.18
 	proptest@1.12.0
 	pxfm@0.1.30
@@ -344,31 +430,41 @@ CRATES="
 	r-efi@5.3.0
 	r-efi@6.0.0
 	rand@0.10.3
+	rand@0.9.5
+	rand_chacha@0.9.0
 	rand_core@0.10.1
+	rand_core@0.9.5
 	rand_xorshift@0.5.0
 	range-alloc@0.1.5
+	rav1e@0.8.1
 	raw-window-handle@0.6.2
 	raw-window-metal@1.1.0
 	rayon-core@1.13.0
 	rayon@1.12.0
 	read-fonts@0.41.0
+	read-fonts@0.43.3
+	read-fonts@0.44.0
 	redox_syscall@0.4.1
 	redox_syscall@0.5.18
 	redox_syscall@0.9.5
+	redox_users@0.5.3
 	regex-automata@0.4.18
 	regex-lite@0.1.9
 	regex-syntax@0.8.11
 	regex@1.13.1
 	renderdoc-sys@1.1.0
+	resvg@0.48.1
 	rfd@0.17.2
+	rgb@0.8.53
 	ring@0.17.14
 	roff@1.1.1
+	roxmltree@0.21.2
 	rustc-hash@1.1.0
 	rustc-hash@2.1.3
 	rustc_version@0.4.1
 	rustfft@6.4.1
 	rustix@0.38.44
-	rustix@1.1.5
+	rustix@1.1.6
 	rustls-native-certs@0.8.5
 	rustls-pki-types@1.15.1
 	rustls-platform-verifier-android@0.2.0
@@ -399,9 +495,12 @@ CRATES="
 	signal-hook-registry@1.4.8
 	simd-adler32@0.3.10
 	simd_cesu8@1.2.0
+	simd_helpers@0.1.0
 	simdutf8@0.1.5
+	simplecss@0.2.2
 	siphasher@1.0.4
 	skrifa@0.44.0
+	skrifa@0.47.0
 	slab@0.4.12
 	slotmap@1.1.1
 	smallvec@1.16.4
@@ -416,6 +515,7 @@ CRATES="
 	strict-num@0.1.1
 	strsim@0.11.1
 	subtle@2.6.1
+	svgtypes@0.16.2
 	symphonia-bundle-flac@0.6.1
 	symphonia-bundle-mp3@0.6.1
 	symphonia-codec-aac@0.6.1
@@ -436,7 +536,9 @@ CRATES="
 	syn@3.0.9
 	synstructure@0.14.0
 	sys-locale@0.3.2
+	system-deps@7.0.8
 	tar@0.4.46
+	target-lexicon@0.13.5
 	tempfile@3.27.0
 	termcolor@1.4.1
 	thiserror-impl@1.0.69
@@ -448,7 +550,9 @@ CRATES="
 	time-macros@0.2.32
 	time@0.3.55
 	tiny-skia-path@0.11.4
+	tiny-skia-path@0.12.0
 	tiny-skia@0.11.4
+	tiny-skia@0.12.0
 	tinystr@0.8.5
 	tokio@1.54.1
 	toml@1.1.8+spec-1.1.0
@@ -463,6 +567,7 @@ CRATES="
 	tree_magic_mini@3.2.2
 	type-map@0.5.1
 	typed-path@0.13.0
+	typeid@1.0.3
 	typenum@1.20.1
 	uds_windows@1.2.1
 	unarray@0.1.4
@@ -476,14 +581,17 @@ CRATES="
 	ureq-proto@0.6.5
 	ureq@3.5.0
 	url@2.5.8
+	usvg@0.48.1
 	utf16_iter@1.0.5
 	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.29.0
+	v_frame@0.3.9
 	vello_common@0.2.0
 	vello_cpu@0.2.0
 	verifysign@1.0.1
+	version-compare@0.2.1
 	version_check@0.9.5
 	vst3@0.3.0
 	wait-timeout@0.2.1
@@ -505,6 +613,7 @@ CRATES="
 	wayland-protocols-wlr@0.3.12
 	wayland-protocols@0.32.13
 	wayland-scanner@0.31.11
+	wayland-server@0.31.14
 	wayland-sys@0.31.11
 	web-sys@0.3.106
 	web-time@1.1.0
@@ -520,7 +629,11 @@ CRATES="
 	wgpu-naga-bridge@30.0.1
 	wgpu-types@30.0.1
 	wgpu@30.0.1
+	widestring@1.2.1
+	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
 	windows-collections@0.3.2
 	windows-core@0.62.2
 	windows-future@0.3.2
@@ -531,19 +644,28 @@ CRATES="
 	windows-registry@0.6.1
 	windows-result@0.4.1
 	windows-strings@0.5.1
+	windows-sys@0.45.0
 	windows-sys@0.52.0
 	windows-sys@0.59.0
 	windows-sys@0.61.2
+	windows-targets@0.42.2
 	windows-targets@0.52.6
 	windows-threading@0.2.1
 	windows@0.62.2
+	windows_aarch64_gnullvm@0.42.2
 	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.42.2
 	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.42.2
 	windows_i686_gnu@0.52.6
 	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.42.2
 	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.42.2
 	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.42.2
 	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.42.2
 	windows_x86_64_msvc@0.52.6
 	winnow@1.0.4
 	winreg@0.55.0
@@ -556,10 +678,13 @@ CRATES="
 	x11-dl@2.21.0
 	x11rb-protocol@0.13.2
 	x11rb@0.13.2
+	xcap@0.9.8
+	xcb@1.7.1
 	xcursor@0.3.11
 	xkbcommon-dl@0.4.2
 	xkeysym@0.2.1
 	xml-rs@0.8.29
+	y4m@0.8.0
 	yoke-derive@0.8.4
 	yoke@0.8.4
 	zbus-lockstep-macros@0.5.2
@@ -588,27 +713,67 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[craft-audio]='https://github.com/storytold/craft-libs;75895c0321d8cb6e175a42466cba050352b117c5;craft-libs-%commit%/crates/audio'
-	[craft-docpath]='https://github.com/storytold/craft-libs;6e03f65bf45181db77ba6229716e6624db9eb25b;craft-libs-%commit%/crates/docpath'
-	[craft-fonts-build]='https://github.com/storytold/craft-libs;6e03f65bf45181db77ba6229716e6624db9eb25b;craft-libs-%commit%/crates/fonts-build'
-	[craft-i18n]='https://github.com/storytold/craft-libs;6e03f65bf45181db77ba6229716e6624db9eb25b;craft-libs-%commit%/crates/i18n'
-	[craft-media]='https://github.com/storytold/craft-libs;75895c0321d8cb6e175a42466cba050352b117c5;craft-libs-%commit%/crates/media'
-	[craft-ui]='https://github.com/storytold/craft-libs;6e03f65bf45181db77ba6229716e6624db9eb25b;craft-libs-%commit%/crates/ui'
-	[craft-update]='https://github.com/storytold/craft-libs;6e03f65bf45181db77ba6229716e6624db9eb25b;craft-libs-%commit%/crates/update'
-	[ecolor]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/ecolor'
-	[eframe]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/eframe'
-	[egui]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui'
-	[egui-wgpu]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui-wgpu'
-	[egui-winit]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui-winit'
-	[egui_demo_lib]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_demo_lib'
-	[egui_extras]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_extras'
-	[egui_glow]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_glow'
-	[egui_inspection]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_inspection'
-	[egui_kittest]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_kittest'
-	[egui_system_font_provider]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/egui_system_font_provider'
-	[emath]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/emath'
-	[epaint]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/epaint'
-	[epaint_default_fonts]='https://github.com/storytold/egui;6d518fc799681571963842f95b55a6b68431b15a;egui-%commit%/crates/epaint_default_fonts'
+	[craft-aaf]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/aaf'
+	[craft-appkit]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/appkit'
+	[craft-atomic]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/atomic'
+	[craft-audio]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/audio'
+	[craft-behavior]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/behavior'
+	[craft-cfb]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/cfb'
+	[craft-cloud-ui]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/cloud-ui'
+	[craft-codepage]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/codepage'
+	[craft-docpath]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/docpath'
+	[craft-font-catalog]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/font-catalog'
+	[craft-fonts-build]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/fonts-build'
+	[craft-host]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/host'
+	[craft-i18n]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/i18n'
+	[craft-jpeg]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/jpeg'
+	[craft-keymap]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/keymap'
+	[craft-mcp-server]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/mcp-server'
+	[craft-media]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/media'
+	[craft-midi]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/midi'
+	[craft-mime]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/mime'
+	[craft-pdf]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/pdf'
+	[craft-platform]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/platform'
+	[craft-quit]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/quit'
+	[craft-score]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/score'
+	[craft-scraft-format]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/scraft-format'
+	[craft-settings]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/settings'
+	[craft-svg]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/svg'
+	[craft-theme]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/theme'
+	[craft-time]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/time'
+	[craft-timeline]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/timeline'
+	[craft-tracked]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/tracked'
+	[craft-ui]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui'
+	[craft-ui-canvas]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-canvas'
+	[craft-ui-contract]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-contract'
+	[craft-ui-macros]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-macros'
+	[craft-ui-panels]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-panels'
+	[craft-ui-patterns]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-patterns'
+	[craft-ui-shell]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-shell'
+	[craft-ui-widgets]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/ui-widgets'
+	[craft-update]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/update'
+	[craft-video]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/video'
+	[craft-web-api]='https://github.com/storytold/craft-libs;2bfc45c49378effb801c6433758fb5aaa5d7808e;craft-libs-%commit%/crates/web-api'
+	[craft-win32]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/win32'
+	[craft-window]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/window'
+	[craft-xml]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/xml'
+	[craft-zip]='https://github.com/storytold/craft-libs;8fa4db64a9bb943520259ea95331a303ba788f21;craft-libs-%commit%/crates/zip'
+	[ecolor]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/ecolor'
+	[eframe]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/eframe'
+	[egui]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui'
+	[egui-wgpu]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui-wgpu'
+	[egui-winit]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui-winit'
+	[egui_demo_lib]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_demo_lib'
+	[egui_extras]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_extras'
+	[egui_glow]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_glow'
+	[egui_inspection]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_inspection'
+	[egui_kittest]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_kittest'
+	[egui_system_font_provider]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/egui_system_font_provider'
+	[emath]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/emath'
+	[epaint]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/epaint'
+	[epaint_default_fonts]='https://github.com/storytold/egui;b9770908e0f304896f9658d239a7b29cf8af1564;egui-%commit%/crates/epaint_default_fonts'
+	[vectorcraft-geom]='https://github.com/storytold/vectorcraft;6b3a6b8788ebcb420d69449199cbdf323888d27e;vectorcraft-%commit%/crates/geom'
+	[vectorcraft-pathops]='https://github.com/storytold/vectorcraft;6b3a6b8788ebcb420d69449199cbdf323888d27e;vectorcraft-%commit%/crates/pathops'
 	[winit]='https://github.com/storytold/winit;a517b3846ee8457d84ee4975110bfda6797c44dc;winit-%commit%'
 )
 
@@ -629,6 +794,7 @@ LICENSE+="
 	Apache-2.0 BSD BSD-2 Boost-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 OFL-1.1
 	UbuntuFontLicense-1.0 Unicode-3.0 ZLIB
 "
+LICENSE+=" Apache-2.0-with-LLVM-exceptions UoI-NCSA"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -664,9 +830,9 @@ src_prepare() {
 	# Use fetched sources for upstream's crates.io patches in offline builds.
 	local crate crate_uri commit crate_dir
 	local -a crates=(
-		ecolor eframe egui egui-wgpu egui-winit egui_demo_lib egui_extras egui_glow
-		egui_inspection egui_kittest egui_system_font_provider emath epaint
-		epaint_default_fonts winit
+		ecolor eframe egui egui-wgpu egui-winit egui_demo_lib egui_extras
+		egui_glow egui_inspection egui_kittest egui_system_font_provider emath
+		epaint epaint_default_fonts winit
 	)
 	for crate in "${crates[@]}"; do
 		IFS=';' read -r crate_uri commit crate_dir <<< "${GIT_CRATES[${crate}]}"
