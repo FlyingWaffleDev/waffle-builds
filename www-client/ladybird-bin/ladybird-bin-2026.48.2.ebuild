@@ -50,8 +50,8 @@ QA_PREBUILT="opt/ladybird/*"
 src_prepare() {
 	default
 
-	# The Debian marker makes the update UI recommend apt commands on Gentoo.
-	rm opt/ladybird/share/Lagom/package-format || die
+	# Remove Debian package metadata when repackaging for Gentoo.
+	rm opt/ladybird/share/Lagom/package-{format,target} || die
 }
 
 src_install() {
