@@ -13,6 +13,7 @@ CRATES="
 	accesskit_windows@0.35.2
 	accesskit_winit@0.34.2
 	addr2line@0.26.1
+	addr2line@0.27.1
 	adler2@2.0.1
 	aead@0.5.2
 	aes-gcm@0.10.3
@@ -49,6 +50,7 @@ CRATES="
 	atspi-proxies@0.13.0
 	atspi@0.29.0
 	autocfg@1.5.1
+	backtrace@0.3.77
 	base16ct@0.2.0
 	base64@0.22.1
 	base64@0.23.1
@@ -94,6 +96,7 @@ CRATES="
 	cap-primitives@4.0.3
 	cap-std@4.0.3
 	cast5@0.11.1
+	castaway@0.2.4
 	cavalier_contours@0.9.0
 	cbc@0.1.2
 	cc@1.6.0
@@ -115,9 +118,12 @@ CRATES="
 	color@0.3.3
 	color_quant@1.1.0
 	combine@4.6.8
+	compact_str@0.10.0
 	concurrent-queue@2.5.0
 	const-oid@0.10.2
 	const-oid@0.9.6
+	const-random-macro@0.1.18
+	const-random@0.1.20
 	convert_case@0.10.0
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
@@ -245,6 +251,7 @@ CRATES="
 	ghash@0.5.1
 	gif@0.14.2
 	gimli@0.33.0
+	gimli@0.34.0
 	gl_generator@0.14.0
 	glifo@0.3.0
 	glow@0.17.0
@@ -351,6 +358,7 @@ CRATES="
 	ndk@0.9.0
 	nix@0.29.0
 	nix@0.31.3
+	no-std-compat@0.4.1
 	nohash-hasher@0.2.0
 	nom@8.0.0
 	ntapi@0.4.3
@@ -394,6 +402,7 @@ CRATES="
 	objc2@0.5.3
 	objc2@0.6.5
 	object@0.39.1
+	object@0.40.0
 	ocb3@0.1.0
 	once_cell@1.21.4
 	opaque-debug@0.3.1
@@ -484,6 +493,8 @@ CRATES="
 	rfc6979@0.4.0
 	rfd@0.17.2
 	rgb@0.8.53
+	rhai@1.27.0
+	rhai_codegen@3.3.0
 	ring@0.17.14
 	ripemd@0.1.3
 	robust@1.2.0
@@ -551,6 +562,7 @@ CRATES="
 	slab@0.4.12
 	slotmap@1.1.1
 	smallvec@1.16.2
+	smartstring@1.0.1
 	smed-client@0.1.0
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
@@ -559,6 +571,7 @@ CRATES="
 	snafu-derive@0.9.2
 	snafu@0.9.2
 	spade@2.15.1
+	spin@0.5.2
 	spin@0.9.9
 	spirv@0.4.0+sdk-1.4.341.0
 	spki@0.7.3
@@ -580,11 +593,13 @@ CRATES="
 	target-lexicon@0.13.5
 	tempfile@3.27.0
 	termcolor@1.4.1
+	thin-vec@0.2.21
 	thiserror-impl@1.0.69
 	thiserror-impl@2.0.21
 	thiserror@1.0.69
 	thiserror@2.0.21
 	tiff@0.11.3
+	tiny-keccak@2.0.2
 	tiny-skia-path@0.12.0
 	tiny-skia@0.12.0
 	tinystr@0.8.4
@@ -800,7 +815,7 @@ LICENSE="|| ( Apache-2.0 MIT ) SolidCraft-Brand"
 # Dependent crate and bundled font licenses
 LICENSE+="
 	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0
-	CDLA-Permissive-2.0 ISC MIT OFL-1.1
+	CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 OFL-1.1
 	UbuntuFontLicense-1.0 Unicode-3.0 ZLIB
 "
 SLOT="0"
@@ -833,11 +848,14 @@ DOCS=( README.md ATTRIBUTION.md NOTICE THIRD-PARTY-LICENSES.txt LICENSE-BRAND )
 QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 
 src_configure() {
-	cargo_src_configure --package ${PN} --package ${PN}-cli --locked
+	cargo_src_configure --package ${PN} --package ${PN}-cli \
+		--bin ${PN} --bin ${PN}-cli-bundle --locked
 }
 
 src_install() {
-	dobin "$(cargo_target_dir)/${PN}" "$(cargo_target_dir)/${PN}-cli"
+	# The launcher uses the desktop executable's embedded CLI, as upstream packages do.
+	dobin "$(cargo_target_dir)/${PN}"
+	newbin "$(cargo_target_dir)/${PN}-cli-bundle" "${PN}-cli"
 
 	local app_id="io.tangencylabs.${PN}"
 	domenu "assets/platforms/linux/${app_id}.desktop" \
@@ -846,7 +864,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-11-29/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-11-30/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
@@ -855,4 +873,8 @@ src_install() {
 	doins -r assets/icons/app/linux/exports/hicolor
 
 	einstalldocs
+
+	# The upstream notice bundle does not yet include this new MPL dependency.
+	docinto licenses/smartstring
+	dodoc "${ECARGO_VENDOR}/smartstring-1.0.1/LICENCE.md"
 }
