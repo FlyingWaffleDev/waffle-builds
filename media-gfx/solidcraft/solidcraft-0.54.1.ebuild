@@ -802,13 +802,19 @@ CRATES="
 
 RUST_MIN_VER="1.95.0"
 
-inherit cargo desktop xdg
+inherit artcraft desktop xdg
 
 DESCRIPTION="Parametric 3D CAD application with a headless CLI and MCP server"
 HOMEPAGE="https://solidcraft.io https://github.com/tangency-labs/solidcraft"
 SRC_URI="
-	https://github.com/tangency-labs/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	${CARGO_CRATE_URIS}
+	!binary? (
+		https://github.com/tangency-labs/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+		${CARGO_CRATE_URIS}
+	)
+	binary? (
+		amd64? ( https://github.com/tangency-labs/${PN}/releases/download/v${PV}/${P}-linux-x86_64.deb )
+		arm64? ( https://github.com/tangency-labs/${PN}/releases/download/v${PV}/${P}-linux-aarch64.deb )
+	)
 "
 
 LICENSE="|| ( Apache-2.0 MIT ) SolidCraft-Brand"
@@ -819,7 +825,9 @@ LICENSE+="
 	UbuntuFontLicense-1.0 Unicode-3.0 ZLIB
 "
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
+# This release has no upstream riscv64 binary package.
+REQUIRED_USE="binary? ( !riscv )"
 # Redistribution of modified builds with upstream branding requires permission.
 RESTRICT="bindist"
 
@@ -838,21 +846,33 @@ RDEPEND="
 	x11-misc/xdg-utils
 "
 DEPEND="
-	dev-libs/wayland
-	x11-libs/libxkbcommon
+	!binary? (
+		dev-libs/wayland
+		x11-libs/libxkbcommon
+	)
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	binary? ( app-arch/xz-utils )
+	!binary? (
+		virtual/pkgconfig
+	)
+"
 
 DOCS=( README.md ATTRIBUTION.md NOTICE THIRD-PARTY-LICENSES.txt LICENSE-BRAND )
 
 QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 
 src_configure() {
-	cargo_src_configure --package ${PN} --package ${PN}-cli \
+	artcraft_src_configure --package ${PN} --package ${PN}-cli \
 		--bin ${PN} --bin ${PN}-cli-bundle --locked
 }
 
 src_install() {
+	if use binary; then
+		artcraft_install_binary
+		return
+	fi
+
 	# The launcher uses the desktop executable's embedded CLI, as upstream packages do.
 	dobin "$(cargo_target_dir)/${PN}"
 	newbin "$(cargo_target_dir)/${PN}-cli-bundle" "${PN}-cli"

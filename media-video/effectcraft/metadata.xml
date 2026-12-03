@@ -5,6 +5,9 @@
 		<email>flyingwaffle@pm.me</email>
 		<name>FlyingWaffle</name>
 	</maintainer>
+	<use>
+		<flag name="binary">Install the official upstream binary package instead of building from source</flag>
+	</use>
 	<upstream>
 		<bugs-to>https://github.com/storytold/effectcraft/issues</bugs-to>
 		<remote-id type="github">storytold/effectcraft</remote-id>

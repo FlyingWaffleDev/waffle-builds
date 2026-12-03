@@ -776,13 +776,20 @@ declare -A GIT_CRATES=(
 
 RUST_MIN_VER="1.95.0"
 
-inherit cargo desktop xdg
+inherit artcraft desktop xdg
 
 DESCRIPTION="Open-source native spreadsheet app (Excel alternative)"
 HOMEPAGE="https://getartcraft.com/apps/gridcraft https://github.com/storytold/gridcraft"
 SRC_URI="
-	https://github.com/storytold/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	${CARGO_CRATE_URIS}
+	!binary? (
+		https://github.com/storytold/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+		${CARGO_CRATE_URIS}
+	)
+	binary? (
+		amd64? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-x86_64.deb )
+		arm64? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-aarch64.deb )
+		riscv? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-riscv64.deb )
+	)
 "
 
 LICENSE="|| ( Apache-2.0 MIT )"
@@ -793,7 +800,7 @@ LICENSE+="
 "
 LICENSE+=" Apache-2.0-with-LLVM-exceptions"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64 ~riscv"
 
 RDEPEND="
 	dev-libs/wayland
@@ -809,10 +816,16 @@ RDEPEND="
 	x11-libs/libxkbcommon[X]
 	x11-misc/xdg-utils
 "
-DEPEND="${RDEPEND}"
+DEPEND="
+	!binary? (
+		${RDEPEND}
+	)
+"
 BDEPEND="
-	dev-build/cmake
-	virtual/pkgconfig
+	!binary? (
+		dev-build/cmake
+		virtual/pkgconfig
+	)
 "
 
 DOCS=(
@@ -824,6 +837,11 @@ QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 
 src_prepare() {
 	default
+	if use binary; then
+		sed -i -e 's/^Keywords=spreadsheet;/Keywords=/' \
+			"usr/share/applications/ai.storyteller.${PN}.desktop" || die
+		return
+	fi
 
 	sed -i -e 's/^Keywords=spreadsheet;/Keywords=/' \
 		"packaging/linux/ai.storyteller.${PN}.desktop" || die
@@ -843,10 +861,17 @@ src_prepare() {
 }
 
 src_compile() {
+	use binary && return
+
 	cargo_src_compile --package ${PN} --package ${PN}-cli
 }
 
 src_install() {
+	if use binary; then
+		artcraft_install_binary
+		return
+	fi
+
 	dobin "$(cargo_target_dir)/${PN}" "$(cargo_target_dir)/${PN}-cli"
 
 	domenu "packaging/linux/ai.storyteller.${PN}.desktop"

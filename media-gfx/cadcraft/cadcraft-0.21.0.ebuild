@@ -735,13 +735,20 @@ declare -A GIT_CRATES=(
 
 RUST_MIN_VER="1.95.0"
 
-inherit cargo desktop xdg
+inherit artcraft desktop xdg
 
 DESCRIPTION="Open-source native CAD and drafting app (AutoCAD alternative)"
 HOMEPAGE="https://getartcraft.com/apps/cadcraft https://github.com/storytold/cadcraft"
 SRC_URI="
-	https://github.com/storytold/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	${CARGO_CRATE_URIS}
+	!binary? (
+		https://github.com/storytold/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+		${CARGO_CRATE_URIS}
+	)
+	binary? (
+		amd64? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-x86_64.deb )
+		arm64? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-aarch64.deb )
+		riscv? ( https://github.com/storytold/${PN}/releases/download/v${PV}/${P}-linux-riscv64.deb )
+	)
 "
 
 LICENSE="|| ( Apache-2.0 MIT )"
@@ -755,7 +762,7 @@ LICENSE+=" Apache-2.0-with-LLVM-exceptions IJG"
 LICENSE+=" CC0-1.0"
 
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64 ~riscv"
 
 RDEPEND="
 	dev-libs/wayland
@@ -771,9 +778,15 @@ RDEPEND="
 	x11-libs/libxkbcommon[X]
 	x11-misc/xdg-utils
 "
-DEPEND="${RDEPEND}"
+DEPEND="
+	!binary? (
+		${RDEPEND}
+	)
+"
 BDEPEND="
-	virtual/pkgconfig
+	!binary? (
+		virtual/pkgconfig
+	)
 "
 
 DOCS=(
@@ -785,6 +798,7 @@ QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 
 src_prepare() {
 	default
+	use binary && return
 
 	# Use fetched sources for upstream's crates.io patches in offline builds.
 	local crate crate_uri commit crate_dir
@@ -801,10 +815,17 @@ src_prepare() {
 }
 
 src_compile() {
+	use binary && return
+
 	cargo_src_compile --package ${PN} --package ${PN}-cli
 }
 
 src_install() {
+	if use binary; then
+		artcraft_install_binary
+		return
+	fi
+
 	dobin "$(cargo_target_dir)/${PN}" "$(cargo_target_dir)/${PN}-cli"
 
 	domenu "packaging/linux/ai.storyteller.${PN}.desktop"
