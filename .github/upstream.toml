@@ -132,6 +132,11 @@ source = "github"
 repo = "tangency-labs/solidcraft"
 tag_prefix = "v"
 
+["media-gfx/texturecraft"]
+source = "github"
+repo = "storytold/texturecraft"
+tag_prefix = "v"
+
 ["media-gfx/vectorcraft"]
 source = "github"
 repo = "storytold/vectorcraft"

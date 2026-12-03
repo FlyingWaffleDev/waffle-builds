@@ -30,6 +30,7 @@ RDEPEND="
 	media-fonts/liberation-fonts
 	media-libs/libglvnd
 	media-libs/libpulse
+	media-video/pipewire
 	>=media-libs/vulkan-loader-1.3.204
 	>=sys-devel/gcc-14:*[cxx]
 	>=sys-libs/glibc-2.39
@@ -57,7 +58,7 @@ src_prepare() {
 src_install() {
 	dodir /opt
 	cp -a opt/ladybird "${ED}/opt/" || die
-	dosym ../../opt/ladybird/bin/Ladybird /usr/bin/ladybird
+	dosym ../../opt/ladybird/bin/ladybird /usr/bin/ladybird
 
 	insinto /usr/share
 	doins -r usr/share/.

@@ -8,6 +8,7 @@ RUST_MIN_VER="1.98.0"
 CRATES="
 	adblock@0.13.5
 	addr@0.15.6
+	adler2@2.0.1
 	aead@0.5.2
 	aes-gcm@0.10.3
 	aes@0.8.4
@@ -80,6 +81,7 @@ CRATES="
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
 	crc-catalog@2.5.0
+	crc32fast@1.5.5
 	crc@3.4.0
 	crossbeam-deque@0.8.8
 	crossbeam-epoch@0.9.21
@@ -113,6 +115,7 @@ CRATES="
 	errno@0.3.14
 	fARM64@0.0.2
 	fastrand@2.5.0
+	fdeflate@0.3.7
 	ff@0.14.0
 	fiat-crypto@0.2.9
 	fiat-crypto@0.3.0
@@ -198,6 +201,8 @@ CRATES="
 	memchr@2.8.0
 	memoffset@0.7.1
 	minimal-lexical@0.2.1
+	miniz_oxide@0.8.9
+	miniz_oxide@0.9.1
 	mio@1.2.4
 	multiversion_no_op@1.0.0
 	munge@0.4.7
@@ -232,6 +237,7 @@ CRATES="
 	pin-utils@0.1.1
 	pkcs8@0.11.0
 	pkg-config@0.3.34
+	png@0.18.1
 	poly1305@0.8.0
 	polyval@0.6.2
 	portable-atomic-util@0.2.8
@@ -303,6 +309,7 @@ CRATES="
 	shlex@2.0.1
 	signal-hook-registry@1.4.8
 	signature@3.0.0
+	simd-adler32@0.3.10
 	simdutf8@0.1.5
 	slab@0.4.12
 	smallvec@1.16.5
@@ -378,15 +385,25 @@ CRATES="
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
+	windows-collections@0.3.2
 	windows-core@0.54.0
+	windows-core@0.62.2
+	windows-future@0.3.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
 	windows-link@0.2.1
+	windows-numerics@0.3.1
 	windows-result@0.1.2
+	windows-result@0.4.1
+	windows-strings@0.5.1
 	windows-sys@0.45.0
 	windows-sys@0.52.0
 	windows-sys@0.61.2
 	windows-targets@0.42.2
 	windows-targets@0.52.6
+	windows-threading@0.2.1
 	windows@0.54.0
+	windows@0.62.2
 	windows_aarch64_gnullvm@0.42.2
 	windows_aarch64_gnullvm@0.52.6
 	windows_aarch64_msvc@0.42.2
@@ -467,7 +484,7 @@ RDEPEND="
 	!www-client/ladybird-bin
 	app-misc/ca-certificates
 	dev-cpp/cpptrace
-	dev-cpp/simdutf:=
+	>=dev-cpp/simdutf-9.3.3:=
 	dev-db/sqlite:3
 	~dev-libs/angle-7258:0=
 	~dev-libs/icu-78.3:=
@@ -484,14 +501,16 @@ RDEPEND="
 	media-libs/libavif:=[dav1d]
 	media-libs/libglvnd
 	media-libs/libjpeg-turbo:=
-	media-libs/libpng:=[apng]
 	media-libs/libpulse
+	>=media-libs/libva-2.8.0
+	media-libs/libvpx:=
+	media-libs/libyuv:=
 	media-libs/libsdl3[wayland=]
 	media-libs/libwebp:=
 	media-libs/opus
 	~media-libs/skia-148:0=
 	media-libs/vulkan-loader[wayland=]
-	media-libs/woff2
+	media-video/pipewire
 	net-libs/libpsl
 	net-misc/curl[curl_ssl_openssl,http2,ssl,websockets]
 	sys-apps/dbus
@@ -548,7 +567,7 @@ src_prepare() {
 	cmake_src_prepare
 	mv "${WORKDIR}/mimalloc-${MIMALLOC_VERSION}" mimalloc || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
-	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-dpb,vulkan-av1}.patch
+	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-dpb,vulkan-av1,vulkan-layout,vulkan-export}.patch
 	popd > /dev/null || die
 	cd "${WORKDIR}/pdfjs" || die
 	eapply "${FILESDIR}/${P}-pdfjs.patch"
@@ -588,12 +607,12 @@ src_configure() {
 		--disable-avdevice --disable-avfilter --disable-avformat --disable-swscale \
 		--disable-everything \
 		--enable-avcodec --enable-avutil --enable-swresample \
-		--enable-libdav1d --enable-libopus --enable-zlib \
-		--enable-vulkan --enable-libdrm \
+		--enable-libdav1d --enable-libopus --enable-libvpx --enable-zlib \
+		--enable-vaapi --enable-vulkan --enable-libdrm \
 		--enable-decoder=vp8,vp9,av1,libdav1d,theora,vorbis,opus,flac,mp3float,pcm_u8,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw \
 		--enable-parser=vp8,vp9,av1,mpegaudio \
-		--enable-encoder=libopus \
-		--enable-hwaccel=vp9_vulkan,av1_vulkan \
+		--enable-encoder=libopus,libvpx_vp8 \
+		--enable-hwaccel=vp9_vulkan,av1_vulkan,vp9_vaapi,av1_vaapi \
 		|| die
 	# CMake resolves the shared library SONAMEs during configuration.
 	emake
@@ -608,6 +627,7 @@ src_configure() {
 		-DENABLE_INSTALL_HEADERS=OFF
 		-DENABLE_INSTALL_FREEDESKTOP_FILES=ON
 		-DENABLE_NETWORK_DOWNLOADS=OFF
+		-DENABLE_VAAPI=ON
 		-DENABLE_WAYLAND=$(usex wayland)
 		-DINCLUDE_WASM_SPEC_TESTS=OFF
 		-DLADYBIRD_ENABLE_CCACHE=OFF
@@ -639,7 +659,6 @@ src_install() {
 		DESTDIR="${D}" cmake --install "${BUILD_DIR}" --component "${component}" || die
 	done
 	einstalldocs
-	dosym Ladybird /usr/bin/ladybird
 	# Ship only the private runtime libraries, with no public headers or pkg-config files.
 	local private_libdir="/usr/$(get_libdir)/ladybird"
 	dodir "${private_libdir}"
