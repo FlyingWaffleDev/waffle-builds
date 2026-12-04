@@ -28,6 +28,7 @@ RDEPEND="
 	>=dev-libs/glib-2.79:2
 	>=dev-libs/wayland-1.20
 	media-fonts/liberation-fonts
+	media-libs/fontconfig
 	media-libs/libglvnd
 	media-libs/libpulse
 	media-video/pipewire
