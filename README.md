@@ -25,9 +25,8 @@ mode downloads only the release package and does not require Rust, Cargo,
 CMake, pkg-config, or source archives. It supports amd64 (x86_64), arm64
 (aarch64), and riscv (riscv64, LP64D ABI), using the matching little-endian
 release package. Binary installs require glibc 2.35 or newer on amd64/arm64,
-and glibc 2.39 or newer on riscv64. SolidCraft 0.54.1
-only publishes amd64 and arm64 binaries, so its `binary` flag does not support
-RISC-V for that version.
+and glibc 2.39 or newer on riscv64. SolidCraft only publishes amd64 and arm64
+binaries, so its `binary` flag does not support RISC-V for that version.
 
 For example, add this to `/etc/portage/package.use/artcraft`:
 

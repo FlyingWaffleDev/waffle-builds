@@ -563,7 +563,7 @@ CRATES="
 	slotmap@1.1.1
 	smallvec@1.16.2
 	smartstring@1.0.1
-	smed-client@0.1.0
+	smed-client@0.2.0
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
 	smithay-clipboard@0.7.3
@@ -884,7 +884,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-02/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-04/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
