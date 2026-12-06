@@ -135,19 +135,19 @@ CRATES="
 	cpp_demangle@0.5.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
-	cranelift-assembler-x64-meta@0.135.9
-	cranelift-assembler-x64@0.135.9
-	cranelift-bforest@0.135.9
-	cranelift-bitset@0.135.9
-	cranelift-codegen-meta@0.135.9
-	cranelift-codegen-shared@0.135.9
-	cranelift-codegen@0.135.9
-	cranelift-control@0.135.9
-	cranelift-entity@0.135.9
-	cranelift-frontend@0.135.9
-	cranelift-isle@0.135.9
-	cranelift-native@0.135.9
-	cranelift-srcgen@0.135.9
+	cranelift-assembler-x64-meta@0.135.11
+	cranelift-assembler-x64@0.135.11
+	cranelift-bforest@0.135.11
+	cranelift-bitset@0.135.11
+	cranelift-codegen-meta@0.135.11
+	cranelift-codegen-shared@0.135.11
+	cranelift-codegen@0.135.11
+	cranelift-control@0.135.11
+	cranelift-entity@0.135.11
+	cranelift-frontend@0.135.11
+	cranelift-isle@0.135.11
+	cranelift-native@0.135.11
+	cranelift-srcgen@0.135.11
 	crc24@0.1.6
 	crc32fast@1.5.2
 	crossbeam-channel@0.5.17
@@ -455,8 +455,8 @@ CRATES="
 	proc-macro2@1.0.107
 	profiling@1.0.18
 	proptest@1.12.0
-	pulley-interpreter@48.0.9
-	pulley-macros@48.0.9
+	pulley-interpreter@48.0.11
+	pulley-macros@48.0.11
 	pxfm@0.1.30
 	quick-error@2.0.1
 	quick-xml@0.41.0
@@ -663,20 +663,20 @@ CRATES="
 	wasmparser@0.254.2
 	wasmparser@0.263.0
 	wasmprinter@0.254.2
-	wasmtime-environ@48.0.9
-	wasmtime-internal-cache@48.0.9
-	wasmtime-internal-component-macro@48.0.9
-	wasmtime-internal-component-util@48.0.9
-	wasmtime-internal-core@48.0.9
-	wasmtime-internal-cranelift@48.0.9
-	wasmtime-internal-fiber@48.0.9
-	wasmtime-internal-jit-debug@48.0.9
-	wasmtime-internal-jit-icache-coherence@48.0.9
-	wasmtime-internal-unwinder@48.0.9
-	wasmtime-internal-versioned-export-macros@48.0.9
-	wasmtime-internal-winch@48.0.9
-	wasmtime-internal-wit-bindgen@48.0.9
-	wasmtime@48.0.9
+	wasmtime-environ@48.0.11
+	wasmtime-internal-cache@48.0.11
+	wasmtime-internal-component-macro@48.0.11
+	wasmtime-internal-component-util@48.0.11
+	wasmtime-internal-core@48.0.11
+	wasmtime-internal-cranelift@48.0.11
+	wasmtime-internal-fiber@48.0.11
+	wasmtime-internal-jit-debug@48.0.11
+	wasmtime-internal-jit-icache-coherence@48.0.11
+	wasmtime-internal-unwinder@48.0.11
+	wasmtime-internal-versioned-export-macros@48.0.11
+	wasmtime-internal-winch@48.0.11
+	wasmtime-internal-wit-bindgen@48.0.11
+	wasmtime@48.0.11
 	wast@263.0.0
 	wat@1.263.0
 	wayland-backend@0.3.17
@@ -709,7 +709,7 @@ CRATES="
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
-	winch-codegen@48.0.9
+	winch-codegen@48.0.11
 	windows-collections@0.3.2
 	windows-core@0.62.2
 	windows-future@0.3.2
@@ -884,7 +884,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-04/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-05/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
