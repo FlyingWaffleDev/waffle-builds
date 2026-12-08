@@ -177,6 +177,7 @@ CRATES="
 	derive_more-impl@2.1.1
 	derive_more@2.1.1
 	des@0.8.1
+	dhat@0.3.3
 	digest@0.10.7
 	digest@0.11.3
 	directories-next@2.0.0
@@ -348,6 +349,7 @@ CRATES="
 	minisign-verify@0.3.0
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
+	mintex@0.1.4
 	moxcms@0.8.1
 	muda@0.21.2
 	multiversion_no_op@1.0.0
@@ -537,7 +539,7 @@ CRATES="
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_derive_internals@0.30.0
-	serde_json@1.0.151
+	serde_json@1.0.157
 	serde_path_to_error@0.1.20
 	serde_repr@0.1.21
 	serde_spanned@1.1.2
@@ -563,7 +565,7 @@ CRATES="
 	slotmap@1.1.1
 	smallvec@1.16.2
 	smartstring@1.0.1
-	smed-client@0.2.0
+	smed-client@0.2.1
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
 	smithay-clipboard@0.7.3
@@ -598,6 +600,7 @@ CRATES="
 	thiserror-impl@2.0.21
 	thiserror@1.0.69
 	thiserror@2.0.21
+	thousands@0.2.0
 	tiff@0.11.3
 	tiny-keccak@2.0.2
 	tiny-skia-path@0.12.0
@@ -884,7 +887,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-06/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-07/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
