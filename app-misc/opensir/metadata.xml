@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>flyingwaffle@pm.me</email>
+		<name>FlyingWaffle</name>
+	</maintainer>
+	<use>
+		<flag name="gui">Install the PyQt6 desktop graphical configurator, desktop entry, and icons</flag>
+		<flag name="hid-bpf">Build and install the Linux HID-BPF Consumer Control fixup, extended-key translator, libbpf loader, and udev auto-attach rule</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/FlyingWaffleDev/OpenSir/issues</bugs-to>
+		<remote-id type="github">FlyingWaffleDev/OpenSir</remote-id>
+	</upstream>
+</pkgmetadata>
