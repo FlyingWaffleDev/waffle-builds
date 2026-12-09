@@ -2,7 +2,7 @@ Use the upstream-pinned allocator instead of the incompatible system mimalloc 3 
 
 --- a/Meta/CMake/check_for_dependencies.cmake
 +++ b/Meta/CMake/check_for_dependencies.cmake
-@@ -6,7 +6,17 @@
+@@ -6,7 +6,21 @@
      pkg_check_modules(LIBEDIT REQUIRED IMPORTED_TARGET libedit)
  endif()
  
@@ -16,6 +16,10 @@ Use the upstream-pinned allocator instead of the incompatible system mimalloc 3 
 +set(MI_OVERRIDE OFF CACHE BOOL "" FORCE)
 +set(MI_SECURE ON CACHE BOOL "" FORCE)
 +set(MI_OPT_ARCH OFF CACHE BOOL "" FORCE)
++set(MI_USE_CXX ON CACHE BOOL "" FORCE)
++if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
++    set(MI_NO_PADDING ON CACHE BOOL "" FORCE)
++endif()
 +add_subdirectory("${LADYBIRD_SOURCE_DIR}/mimalloc" "${CMAKE_BINARY_DIR}/mimalloc" EXCLUDE_FROM_ALL)
 +add_library(mimalloc ALIAS mimalloc-static)
  

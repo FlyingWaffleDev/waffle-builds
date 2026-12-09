@@ -43,6 +43,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-pathops.patch"
 	"${FILESDIR}/${P}-string-exports.patch"
 	"${FILESDIR}/${P}-skcms-exports.patch"
+	"${FILESDIR}/${P}-dmsaa-texture-barrier.patch"
 )
 
 src_configure() {

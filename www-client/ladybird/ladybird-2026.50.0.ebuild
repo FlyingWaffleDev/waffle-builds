@@ -458,7 +458,7 @@ FFMPEG_VERSION="9.0.2"
 DESCRIPTION="Truly independent web browser (alpha)"
 HOMEPAGE="https://ladybird.org/ https://github.com/LadybirdBrowser/ladybird"
 SRC_URI="
-	https://download.ladybird.org/linux/${PV}/${P}-source.tar.xz
+	https://download.ladybird.org/source/${PV}/${P}-source.tar.xz
 	https://github.com/llvm/llvm-project/archive/${LLVM_COMMIT}.tar.gz -> llvm-project-${LLVM_COMMIT}.tar.gz
 	https://github.com/google/wuffs-mirror-release-c/archive/refs/tags/v0.3.5.tar.gz -> wuffs-mirror-release-c-0.3.5.tar.gz
 	https://raw.githubusercontent.com/chromium/chromium/${HSTS_COMMIT}/net/http/transport_security_state_static.json -> ${P}-hsts.json
@@ -508,7 +508,8 @@ RDEPEND="
 	media-libs/libsdl3[wayland=]
 	media-libs/libwebp:=
 	media-libs/opus
-	~media-libs/skia-148:0=
+	>=media-libs/skia-148-r1:0=
+	<media-libs/skia-149
 	media-libs/vulkan-loader[wayland=]
 	media-video/pipewire
 	net-libs/libpsl
@@ -566,6 +567,9 @@ src_unpack() {
 src_prepare() {
 	cmake_src_prepare
 	mv "${WORKDIR}/mimalloc-${MIMALLOC_VERSION}" mimalloc || die
+	pushd mimalloc > /dev/null || die
+	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/medium-pages.diff"
+	popd > /dev/null || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
 	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-dpb,vulkan-av1,vulkan-layout,vulkan-export}.patch
 	popd > /dev/null || die

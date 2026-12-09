@@ -14,6 +14,7 @@ CRATES="
 	accesskit_winit@0.34.2
 	adler2@2.0.1
 	aes@0.8.4
+	aes@0.9.4
 	ahash@0.8.12
 	aho-corasick@1.1.5
 	alloc-no-stdlib@2.0.4
@@ -108,6 +109,7 @@ CRATES="
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
 	cipher@0.4.4
+	cipher@0.5.2
 	clang-sys@1.9.1
 	clap@4.6.7
 	clap_builder@4.6.7
@@ -137,6 +139,7 @@ CRATES="
 	core-graphics@0.23.2
 	core_detect@1.0.0
 	core_maths@0.1.1
+	cpubits@0.1.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
 	crc32fast@1.5.5
@@ -276,7 +279,6 @@ CRATES="
 	http@1.5.0
 	httparse@1.10.1
 	hybrid-array@0.4.15
-	hypher@0.1.8
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	icu_calendar@2.3.0
@@ -310,6 +312,7 @@ CRATES="
 	inotify-sys@0.1.8
 	inotify@0.11.5
 	inout@0.1.4
+	inout@0.2.6
 	inventory@0.3.25
 	io-extras@0.19.0
 	io-lifetimes@2.0.4
@@ -375,6 +378,7 @@ CRATES="
 	lz4_flex@0.11.6
 	maybe-owned@0.3.4
 	md-5@0.10.6
+	md-5@0.11.0
 	memchr@2.8.3
 	memmap2@0.9.12
 	memoffset@0.9.1
@@ -639,6 +643,7 @@ CRATES="
 	syn@3.0.10
 	synstructure@0.14.0
 	sys-locale@0.3.2
+	sysinfo@0.39.6
 	sysinfo@0.40.1
 	system-deps@7.0.8
 	tar@0.4.46
@@ -864,124 +869,127 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[craft-affinity]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/affinity'
+	[craft-affinity]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/affinity'
 	[craft-ai-agents]='https://github.com/storytold/craft-ai-integrations;d94a3593adcff504eaaad9e5aee4c84fd2f07a72;craft-ai-integrations-%commit%/crates/app/ai-agents'
-	[craft-appkit]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/appkit'
-	[craft-atomic]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/atomic'
-	[craft-automation]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/automation'
-	[craft-behavior]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/behavior'
-	[craft-browse]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/browse'
-	[craft-cloud-ui]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/cloud-ui'
-	[craft-cms]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/cms'
-	[craft-codepage]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/codepage'
-	[craft-color-transform]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/color-transform'
-	[craft-color-ui]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/color-ui'
-	[craft-color]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/color'
-	[craft-control-protocol]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/control-protocol'
-	[craft-control]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/control'
-	[craft-crop-geom]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/crop-geom'
-	[craft-crs]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/crs'
-	[craft-crw]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/crw'
-	[craft-dds]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/dds'
-	[craft-develop-model]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/develop-model'
-	[craft-develop]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/develop'
-	[craft-dialogs]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/dialogs'
-	[craft-docpath]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/docpath'
-	[craft-draw]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/draw'
-	[craft-drawingml]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/drawingml'
-	[craft-eps]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/eps'
-	[craft-file-formats]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/file-formats'
-	[craft-flags]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/flags'
-	[craft-font-catalog]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/font-catalog'
-	[craft-font-manager]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/font-manager'
-	[craft-font-os-windows]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/font-os-windows'
-	[craft-font-store]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/font-store'
-	[craft-fonts-build]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/fonts-build'
-	[craft-geom]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/geom'
-	[craft-heif]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/heif'
-	[craft-host]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/host'
-	[craft-i18n]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/i18n'
-	[craft-idml]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/idml'
-	[craft-image-codecs]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/image-codecs'
-	[craft-imaging]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/imaging'
-	[craft-ipp]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ipp'
-	[craft-jpeg]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/jpeg'
-	[craft-keymap]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/keymap'
-	[craft-kra]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/kra'
-	[craft-layers]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/layers'
-	[craft-menu]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/menu'
-	[craft-metadata]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/metadata'
-	[craft-nightly]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/nightly'
-	[craft-ora]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ora'
-	[craft-pages]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pages'
-	[craft-palette]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/palette'
-	[craft-pathops]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pathops'
-	[craft-pcraft-bundle]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pcraft-bundle'
-	[craft-pcraft-format]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pcraft-format'
-	[craft-pdf]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pdf'
-	[craft-pdn]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/pdn'
-	[craft-platform]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/platform'
-	[craft-plist]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/plist'
-	[craft-print]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/print'
-	[craft-psd]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/psd'
-	[craft-quit]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/quit'
-	[craft-raw]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/raw'
-	[craft-review]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/review'
-	[craft-settings]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/settings'
-	[craft-svg]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/svg'
-	[craft-table]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/table'
-	[craft-testkit]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/testkit'
-	[craft-text]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/text'
-	[craft-theme-editor]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/theme-editor'
-	[craft-theme-store]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/theme-store'
-	[craft-theme]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/theme'
-	[craft-tiff]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/tiff'
-	[craft-time]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/time'
-	[craft-timeline]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/timeline'
-	[craft-tracked]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/tracked'
-	[craft-ui-canvas]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-canvas'
-	[craft-ui-contract]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-contract'
-	[craft-ui-macros]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-macros'
-	[craft-ui-panels]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-panels'
-	[craft-ui-patterns]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-patterns'
-	[craft-ui-shell]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-shell'
-	[craft-ui-widgets]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui-widgets'
-	[craft-ui]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/ui'
-	[craft-update]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/update'
-	[craft-webp]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/webp'
-	[craft-win32]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/win32'
-	[craft-window]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/window'
+	[craft-appkit]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/appkit'
+	[craft-atomic]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/atomic'
+	[craft-audio]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/audio'
+	[craft-automation]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/automation'
+	[craft-behavior]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/behavior'
+	[craft-browse]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/browse'
+	[craft-cloud-ui]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/cloud-ui'
+	[craft-cms]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/cms'
+	[craft-codepage]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/codepage'
+	[craft-color-transform]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/color-transform'
+	[craft-color-ui]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/color-ui'
+	[craft-color]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/color'
+	[craft-control-protocol]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/control-protocol'
+	[craft-control]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/control'
+	[craft-crop-geom]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/crop-geom'
+	[craft-crs]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/crs'
+	[craft-crw]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/crw'
+	[craft-dds]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/dds'
+	[craft-develop-model]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/develop-model'
+	[craft-develop]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/develop'
+	[craft-dialogs]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/dialogs'
+	[craft-docpath]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/docpath'
+	[craft-draw]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/draw'
+	[craft-drawingml]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/drawingml'
+	[craft-eps]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/eps'
+	[craft-file-formats]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/file-formats'
+	[craft-flags]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/flags'
+	[craft-font-catalog]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/font-catalog'
+	[craft-font-manager]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/font-manager'
+	[craft-font-os-windows]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/font-os-windows'
+	[craft-font-store]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/font-store'
+	[craft-fonts-build]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/fonts-build'
+	[craft-geom]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/geom'
+	[craft-heif]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/heif'
+	[craft-host]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/host'
+	[craft-i18n]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/i18n'
+	[craft-idml]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/idml'
+	[craft-image-codecs]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/image-codecs'
+	[craft-imaging]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/imaging'
+	[craft-ipp]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ipp'
+	[craft-jpeg]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/jpeg'
+	[craft-keymap]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/keymap'
+	[craft-kra]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/kra'
+	[craft-layers]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/layers'
+	[craft-media]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/media'
+	[craft-menu]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/menu'
+	[craft-metadata]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/metadata'
+	[craft-nightly]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/nightly'
+	[craft-ora]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ora'
+	[craft-pages]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pages'
+	[craft-palette]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/palette'
+	[craft-pathops]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pathops'
+	[craft-pcraft-bundle]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pcraft-bundle'
+	[craft-pcraft-format]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pcraft-format'
+	[craft-pdf]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pdf'
+	[craft-pdn]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/pdn'
+	[craft-platform]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/platform'
+	[craft-plist]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/plist'
+	[craft-print]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/print'
+	[craft-psd]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/psd'
+	[craft-quit]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/quit'
+	[craft-raw]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/raw'
+	[craft-review]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/review'
+	[craft-settings]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/settings'
+	[craft-stream-codecs]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/stream-codecs'
+	[craft-svg]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/svg'
+	[craft-table]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/table'
+	[craft-testkit]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/testkit'
+	[craft-text]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/text'
+	[craft-theme-editor]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/theme-editor'
+	[craft-theme-store]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/theme-store'
+	[craft-theme]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/theme'
+	[craft-tiff]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/tiff'
+	[craft-time]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/time'
+	[craft-timeline]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/timeline'
+	[craft-tracked]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/tracked'
+	[craft-ui-canvas]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-canvas'
+	[craft-ui-contract]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-contract'
+	[craft-ui-macros]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-macros'
+	[craft-ui-panels]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-panels'
+	[craft-ui-patterns]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-patterns'
+	[craft-ui-shell]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-shell'
+	[craft-ui-widgets]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui-widgets'
+	[craft-ui]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/ui'
+	[craft-update]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/update'
+	[craft-webp]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/webp'
+	[craft-win32]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/win32'
+	[craft-window]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/window'
 	[craft-winprint-gdi]='https://github.com/storytold/winprint.rs;64e7afd4d1483512385012c340ecaaaf0f3beb7f;winprint.rs-%commit%/crates/gdi'
-	[craft-xcf]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/xcf'
-	[craft-xml]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/xml'
-	[craft-zip]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/zip'
-	[craft]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/crates/craft'
-	[ecolor]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/ecolor'
-	[eframe]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/eframe'
-	[egui-wgpu]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui-wgpu'
-	[egui-winit]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui-winit'
-	[egui]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui'
-	[egui_demo_lib]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_demo_lib'
-	[egui_extras]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_extras'
-	[egui_glow]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_glow'
-	[egui_inspection]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_inspection'
-	[egui_kittest]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_kittest'
-	[egui_system_font_provider]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/egui_system_font_provider'
-	[emath]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/emath'
-	[epaint]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/epaint'
-	[epaint_default_fonts]='https://github.com/storytold/egui;6efc317490d9aaac118cd7a2bc9471b0a2eca96d;egui-%commit%/crates/epaint_default_fonts'
-	[hayro-cmap]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro-cmap'
-	[hayro-interpret]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro-interpret'
-	[hayro-jbig2]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro-jbig2'
-	[hayro-postscript]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro-postscript'
-	[hayro-syntax]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro-syntax'
-	[hayro]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/hayro'
-	[krilla]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/krilla'
-	[linesweeper]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/linesweeper'
-	[vello_common]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/vello_common'
-	[vello_cpu]='https://github.com/storytold/craft-libs;a7ad9b7039edd9fdde0fe497af2b24a513a431ac;craft-libs-%commit%/vendor/vello_cpu'
+	[craft-xcf]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/xcf'
+	[craft-xml]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/xml'
+	[craft-zip]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/zip'
+	[craft]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/crates/craft'
+	[ecolor]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/ecolor'
+	[eframe]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/eframe'
+	[egui-wgpu]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui-wgpu'
+	[egui-winit]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui-winit'
+	[egui]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui'
+	[egui_demo_lib]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_demo_lib'
+	[egui_extras]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_extras'
+	[egui_glow]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_glow'
+	[egui_inspection]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_inspection'
+	[egui_kittest]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_kittest'
+	[egui_system_font_provider]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/egui_system_font_provider'
+	[emath]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/emath'
+	[epaint]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/epaint'
+	[epaint_default_fonts]='https://github.com/storytold/egui;c4550042e06a4bb43b2c453464b21e247e295dff;egui-%commit%/crates/epaint_default_fonts'
+	[hayro-cmap]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro-cmap'
+	[hayro-interpret]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro-interpret'
+	[hayro-jbig2]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro-jbig2'
+	[hayro-postscript]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro-postscript'
+	[hayro-syntax]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro-syntax'
+	[hayro]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/hayro'
+	[krilla]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/krilla'
+	[linesweeper]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/linesweeper'
+	[vello_common]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/vello_common'
+	[vello_cpu]='https://github.com/storytold/craft-libs;bf148459cffbad3554fd174ab1f4e1dc55c9604c;craft-libs-%commit%/vendor/vello_cpu'
 	[winit]='https://github.com/storytold/winit;3fd7ae64762f82a73b78bd24f453f82c4291067d;winit-%commit%'
-	[winprint]='https://github.com/storytold/winprint.rs;148d4a68ac16b2e8cfae21621ce71163d4747550;winprint.rs-%commit%'
+	[winprint]='https://github.com/storytold/winprint.rs;96e4a323c54622a05e907c27cb90feb36fb380c7;winprint.rs-%commit%'
 )
 
 RUST_MIN_VER="1.95.0"
@@ -1104,7 +1112,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "packaging/linux/ai.storyteller.${PN}.mime.xml" "ai.storyteller.${PN}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-07/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-09/g' \
 		"packaging/linux/ai.storyteller.${PN}.metainfo.xml.in" > "${T}/ai.storyteller.${PN}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/ai.storyteller.${PN}.metainfo.xml"
@@ -1114,6 +1122,6 @@ src_install() {
 
 	einstalldocs
 	dodoc ATTRIBUTION.md NOTICE
-	newdoc "${WORKDIR}/craft-libs-a7ad9b7039edd9fdde0fe497af2b24a513a431ac/ATTRIBUTION.md" craft-libs-ATTRIBUTION.md
+	newdoc "${WORKDIR}/craft-libs-bf148459cffbad3554fd174ab1f4e1dc55c9604c/ATTRIBUTION.md" craft-libs-ATTRIBUTION.md
 	newdoc "${WORKDIR}/craft-i18n-${CRAFT_I18N_COMMIT}/ATTRIBUTION.md" craft-i18n-ATTRIBUTION.md
 }
