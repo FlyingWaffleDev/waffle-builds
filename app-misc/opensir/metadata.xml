@@ -6,6 +6,7 @@
 		<name>FlyingWaffle</name>
 	</maintainer>
 	<use>
+		<flag name="firmware">Pull in <pkg>app-arch/7zip</pkg> and check kernel SCSI generic (sg) support for controller and 2.4G dongle firmware updates</flag>
 		<flag name="gui">Install the PyQt6 desktop graphical configurator, desktop entry, and icons</flag>
 		<flag name="hid-bpf">Build and install the Linux HID-BPF Consumer Control fixup, extended-key translator, libbpf loader, and udev auto-attach rule</flag>
 	</use>

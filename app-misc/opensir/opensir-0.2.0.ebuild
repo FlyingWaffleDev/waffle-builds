@@ -25,7 +25,7 @@ fi
 
 LICENSE="GPL-2"
 SLOT="0"
-IUSE="+gui +hid-bpf"
+IUSE="+firmware +gui +hid-bpf"
 REQUIRED_USE="hid-bpf? ( ${LLVM_REQUIRED_USE} )"
 
 DEPEND="
@@ -33,6 +33,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
+	firmware? ( app-arch/7zip )
 	gui? (
 		$(python_gen_cond_dep '
 			>=dev-python/pyqt6-6.4[gui,widgets,${PYTHON_USEDEP}]
@@ -55,6 +56,9 @@ QA_EXECSTACK="lib/firmware/hid/bpf/opensir_cyclone2.bpf.o"
 
 pkg_setup() {
 	CONFIG_CHECK="~HIDRAW"
+	if use firmware; then
+		CONFIG_CHECK+=" ~CHR_DEV_SG ~USB_STORAGE"
+	fi
 	if use hid-bpf; then
 		CONFIG_CHECK+=" ~HID_BPF ~DEBUG_INFO_BTF"
 	fi
@@ -112,6 +116,12 @@ python_install_all() {
 pkg_postinst() {
 	udev_reload
 	xdg_pkg_postinst
+
+	if use firmware; then
+		elog "Firmware updating uses Linux SCSI generic (/dev/sg*) passthrough."
+		elog "If the 'sg' kernel driver is built as a module, ensure it is loaded"
+		elog "before updating firmware (e.g. 'modprobe sg')."
+	fi
 
 	if use hid-bpf; then
 		elog "To attach OpenSir's HID-BPF fixup to an already-connected Cyclone 2"
