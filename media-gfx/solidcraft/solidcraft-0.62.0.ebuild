@@ -77,17 +77,18 @@ CRATES="
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
-	cadmpeg-codec-freecad@0.6.12
-	cadmpeg-codec-iges@0.6.12
-	cadmpeg-codec-rhino@0.6.12
-	cadmpeg-codec-step@0.6.12
-	cadmpeg-codec-usd@0.6.12
-	cadmpeg-container@0.6.12
-	cadmpeg-core@0.6.12
-	cadmpeg-ir@0.6.12
-	cadmpeg-measure@0.6.12
-	cadmpeg-registry@0.6.12
-	cadmpeg-tessellate@0.6.12
+	cadmpeg-codec-freecad@0.7.3
+	cadmpeg-codec-iges@0.7.3
+	cadmpeg-codec-rhino@0.7.3
+	cadmpeg-codec-step@0.7.3
+	cadmpeg-codec-usd@0.7.3
+	cadmpeg-container@0.7.3
+	cadmpeg-core@0.7.3
+	cadmpeg-derive@0.7.3
+	cadmpeg-ir@0.7.3
+	cadmpeg-measure@0.7.3
+	cadmpeg-registry@0.7.3
+	cadmpeg-tessellate@0.7.3
 	calloop-wayland-source@0.3.0
 	calloop-wayland-source@0.4.1
 	calloop@0.13.0
@@ -410,7 +411,6 @@ CRATES="
 	opaque-debug@0.3.1
 	openssl-probe@0.2.1
 	orbclient@0.3.55
-	ordered-float@2.10.1
 	ordered-float@5.5.0
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
@@ -533,11 +533,10 @@ CRATES="
 	self_cell@1.3.0
 	semver@1.0.28
 	send_wrapper@0.6.0
-	serde-value@0.7.0
-	serde@1.0.229
+	serde@1.0.230
 	serde_bytes@0.11.19
-	serde_core@1.0.229
-	serde_derive@1.0.229
+	serde_core@1.0.230
+	serde_derive@1.0.230
 	serde_derive_internals@0.30.0
 	serde_json@1.0.157
 	serde_path_to_error@0.1.20
@@ -765,6 +764,7 @@ CRATES="
 	xkbcommon-dl@0.4.2
 	xkeysym@0.2.1
 	xml-rs@0.8.29
+	xmlparser@0.13.6
 	yoke-derive@0.8.2
 	yoke@0.8.3
 	zbus-lockstep-macros@0.5.2
@@ -887,7 +887,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-11/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-12/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
