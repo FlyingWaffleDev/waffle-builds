@@ -9,7 +9,7 @@ inherit ninja-utils python-any-r1 toolchain-funcs
 MY_COMMIT="e7c90ecca9444fe09598f1630ab7cee2c0ee027a"
 DESCRIPTION="2D graphics library (Ladybird configuration)"
 HOMEPAGE="https://skia.org/"
-SRC_URI="https://github.com/google/skia/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/google/skia/archive/${MY_COMMIT}.tar.gz -> ${PN}-${MY_COMMIT}.tar.gz"
 S="${WORKDIR}/skia-${MY_COMMIT}"
 
 LICENSE="BSD"
@@ -44,7 +44,14 @@ PATCHES=(
 	"${FILESDIR}/${P}-string-exports.patch"
 	"${FILESDIR}/${P}-skcms-exports.patch"
 	"${FILESDIR}/${P}-dmsaa-texture-barrier.patch"
+	"${FILESDIR}/${P}-system-vulkan-headers.patch"
 )
+
+src_prepare() {
+	default
+	# Match Ladybird's Skia port by using the system Vulkan headers.
+	rm -r include/third_party/vulkan || die
+}
 
 src_configure() {
 	mkdir -p out/Release || die
@@ -88,8 +95,7 @@ src_configure() {
 	import sys
 	for key, value in zip(("cc", "cxx", "ar", "target_cpu"), sys.argv[1:5]):
 	    print(f"{key} = {json.dumps(value)}")
-	flags = shlex.split(sys.argv[5]) + ["-DSK_USE_EXTERNAL_VULKAN_HEADERS"]
-	print("extra_cflags = " + json.dumps(flags))
+	print("extra_cflags = " + json.dumps(shlex.split(sys.argv[5])))
 	print("extra_cflags_cc = " + json.dumps(shlex.split(sys.argv[6]) + ["-DSKCMS_DLL", "-USK_HIDE_PATH_EDIT_METHODS"]))
 	print("extra_ldflags = " + json.dumps(shlex.split(sys.argv[7])))
 	PY

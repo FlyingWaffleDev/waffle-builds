@@ -486,7 +486,8 @@ RDEPEND="
 	dev-cpp/cpptrace
 	>=dev-cpp/simdutf-9.3.3:=
 	dev-db/sqlite:3
-	~dev-libs/angle-7258:0=
+	>=dev-libs/angle-7258-r2:0=
+	<dev-libs/angle-7259
 	~dev-libs/icu-78.3:=
 	dev-libs/libedit
 	dev-libs/openssl:=
@@ -508,7 +509,7 @@ RDEPEND="
 	media-libs/libsdl3[wayland=]
 	media-libs/libwebp:=
 	media-libs/opus
-	>=media-libs/skia-148-r1:0=
+	>=media-libs/skia-148-r2:0=
 	<media-libs/skia-149
 	media-libs/vulkan-loader[wayland=]
 	media-video/pipewire

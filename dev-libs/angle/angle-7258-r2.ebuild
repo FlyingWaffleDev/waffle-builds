@@ -14,16 +14,16 @@ ZLIB_URI="https://chromium.googlesource.com/chromium/src/third_party/zlib/+/${ZL
 DESCRIPTION="OpenGL ES implementation used by Ladybird"
 HOMEPAGE="https://angleproject.org/"
 SRC_URI="
-	https://github.com/google/angle/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz
-	https://download.ladybird.org/linux/${LADYBIRD_VERSION}/ladybird-${LADYBIRD_VERSION}-source.tar.xz
+	https://github.com/google/angle/archive/${MY_COMMIT}.tar.gz -> ${PN}-${MY_COMMIT}.tar.gz
+	https://download.ladybird.org/source/${LADYBIRD_VERSION}/ladybird-${LADYBIRD_VERSION}-source.tar.xz
 	https://raw.githubusercontent.com/WebKit/WebKit/${WEBKIT_COMMIT}/Source/ThirdParty/ANGLE/gni-to-cmake.py
-		-> ${P}-gni-to-cmake.py
+		-> ${PN}-webkit-${WEBKIT_COMMIT}-gni-to-cmake.py
 	https://raw.githubusercontent.com/WebKit/WebKit/${WEBKIT_COMMIT}/Source/ThirdParty/ANGLE/include/CMakeLists.txt
-		-> ${P}-include-CMakeLists.txt
+		-> ${PN}-webkit-${WEBKIT_COMMIT}-include-CMakeLists.txt
 	${ZLIB_URI}/compression_utils_portable.cc?format=TEXT
-		-> ${P}-compression_utils_portable.cc.base64
+		-> ${PN}-zlib-${ZLIB_COMMIT}-compression_utils_portable.cc.base64
 	${ZLIB_URI}/compression_utils_portable.h?format=TEXT
-		-> ${P}-compression_utils_portable.h.base64
+		-> ${PN}-zlib-${ZLIB_COMMIT}-compression_utils_portable.h.base64
 "
 S="${WORKDIR}/angle-${MY_COMMIT}"
 
@@ -46,7 +46,7 @@ python_check_deps() {
 }
 
 src_unpack() {
-	unpack "${P}.tar.gz" "ladybird-${LADYBIRD_VERSION}-source.tar.xz"
+	unpack "${PN}-${MY_COMMIT}.tar.gz" "ladybird-${LADYBIRD_VERSION}-source.tar.xz"
 }
 
 src_prepare() {
@@ -54,11 +54,11 @@ src_prepare() {
 	eapply "${port}"/001-fix-builder-error.patch "${port}"/002-bsd-support.patch
 	cp -r "${port}/cmake-buildsystem/". . || die
 	cp "${port}/unofficial-angle-config.cmake" . || die
-	cp "${DISTDIR}/${P}-include-CMakeLists.txt" include/CMakeLists.txt || die
+	cp "${DISTDIR}/${PN}-webkit-${WEBKIT_COMMIT}-include-CMakeLists.txt" include/CMakeLists.txt || die
 	mkdir -p third_party/zlib/google || die
 	local ext
 	for ext in cc h ; do
-		base64 -d "${DISTDIR}/${P}-compression_utils_portable.${ext}.base64" \
+		base64 -d "${DISTDIR}/${PN}-zlib-${ZLIB_COMMIT}-compression_utils_portable.${ext}.base64" \
 			> "third_party/zlib/google/compression_utils_portable.${ext}" || die
 	done
 
@@ -66,7 +66,8 @@ src_prepare() {
 	for input in compiler libGLESv2 ; do
 		output=GLESv2
 		[[ ${input} == compiler ]] && output=Compiler
-		"${PYTHON}" "${DISTDIR}/${P}-gni-to-cmake.py" "src/${input}.gni" "${output}.cmake" || die
+		"${PYTHON}" "${DISTDIR}/${PN}-webkit-${WEBKIT_COMMIT}-gni-to-cmake.py" \
+			"src/${input}.gni" "${output}.cmake" || die
 	done
 	for input in d3d gl metal ; do
 		case ${input} in
@@ -74,7 +75,7 @@ src_prepare() {
 			gl) output=GL ;;
 			metal) output=Metal ;;
 		esac
-		"${PYTHON}" "${DISTDIR}/${P}-gni-to-cmake.py" \
+		"${PYTHON}" "${DISTDIR}/${PN}-webkit-${WEBKIT_COMMIT}-gni-to-cmake.py" \
 			"src/libANGLE/renderer/${input}/BUILD.gn" "${output}.cmake" \
 			--prepend "src/libANGLE/renderer/${input}/" || die
 	done

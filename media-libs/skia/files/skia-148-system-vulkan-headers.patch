@@ -1,0 +1,19 @@
+Use Gentoo's Vulkan headers consistently with Ladybird and VulkanMemoryAllocator.
+SK_USE_EXTERNAL_VULKAN_HEADERS is not recognized by this Skia revision. Remove
+the bundled include path and internal-header define instead, so SkiaVulkan.h
+uses the system headers. The ebuild also removes the bundled header directory,
+as Ladybird's Skia overlay port does.
+Reference: https://github.com/LadybirdBrowser/ladybird/blob/d43b0f6e43e4be440db2fd6a34e4b9d38c64eaf4/Meta/CMake/vcpkg/overlay-ports/skia/003-vulkan-headers.patch
+
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -2102,8 +2102,7 @@
+ }
+ 
+ config("use_skia_vulkan_headers") {
+-  include_dirs = [ "include/third_party/vulkan" ]
+-  defines = [ "SK_USE_INTERNAL_VULKAN_HEADERS" ]
++  # Vulkan headers are provided by the system package.
+ }
+ 
+ config("vulkan_memory_allocator") {
