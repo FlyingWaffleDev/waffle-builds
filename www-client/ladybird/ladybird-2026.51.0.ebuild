@@ -454,7 +454,7 @@ LLVM_COMMIT="e54169423e7ee5d8b41c2f1b6f7a59000c901ee0"
 HSTS_COMMIT="ba9567c435afe2bb2e71d1a348b3c65790a572db"
 PDFJS_VERSION="6.5.438"
 MIMALLOC_VERSION="2.2.7"
-FFMPEG_VERSION="9.0.2"
+FFMPEG_VERSION="9.1"
 DESCRIPTION="Truly independent web browser (alpha)"
 HOMEPAGE="https://ladybird.org/ https://github.com/LadybirdBrowser/ladybird"
 SRC_URI="
@@ -572,7 +572,7 @@ src_prepare() {
 	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/medium-pages.diff"
 	popd > /dev/null || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
-	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-dpb,vulkan-av1,vulkan-layout,vulkan-export}.patch
+	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-av1}.patch
 	popd > /dev/null || die
 	cd "${WORKDIR}/pdfjs" || die
 	eapply "${FILESDIR}/${P}-pdfjs.patch"

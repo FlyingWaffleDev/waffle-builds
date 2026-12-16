@@ -20,7 +20,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
  
  if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
      add_cxx_compile_options(-Wpadded-bitfield)
-@@ -290,7 +287,6 @@
+@@ -298,7 +295,6 @@
      endif()
  elseif (CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
      if (NOT MSVC)
@@ -28,7 +28,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
          add_cxx_compile_options(-g1)
      else()
          # Add OPT:REF either way as it doesn't impact debugging experience negatively and decreases binary size
-@@ -305,7 +301,6 @@
+@@ -313,7 +309,6 @@
      endif()
  elseif (CMAKE_BUILD_TYPE STREQUAL "Release")
      if (NOT MSVC)
@@ -36,9 +36,9 @@ Only use a Rust compiler cache when the user explicitly selects one.
  
          # Line tables, inlined frames included, are what symbolicating a crash report needs.
          if (LADYBIRD_GENERATE_SYMBOL_FILES)
---- a/Meta/CMake/rust_crate.cmake
-+++ b/Meta/CMake/rust_crate.cmake
-@@ -6,12 +6,6 @@
+--- a/Meta/CMake/rust_toolchain.cmake
++++ b/Meta/CMake/rust_toolchain.cmake
+@@ -8,12 +8,6 @@
  
  if (NOT DEFINED RUSTC_WRAPPER)
      set(RUSTC_WRAPPER "$ENV{RUSTC_WRAPPER}" CACHE FILEPATH "Path to a rustc wrapper program, e.g. sccache")
@@ -51,18 +51,27 @@ Only use a Rust compiler cache when the user explicitly selects one.
  endif()
  
  if (NOT DEFINED CACHE{RUST_TARGET_TRIPLE})
-@@ -22,7 +16,9 @@
- endif()
+--- a/Meta/CMake/rust_crate.cmake
++++ b/Meta/CMake/rust_crate.cmake
+@@ -3,7 +3,7 @@
+ include(rust_toolchain)
  
  # Compiler flags shared by Rust libraries, binaries, and tests.
--set(RUSTC_TARGET_FLAGS -Dwarnings ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS})
-+set(RUSTC_TARGET_FLAGS ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS})
+-set(RUSTC_TARGET_FLAGS -Dwarnings -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS} ${RUSTC_TARGET_PGO_FLAGS})
++set(RUSTC_TARGET_FLAGS -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS} ${RUSTC_TARGET_PGO_FLAGS})
+ if (LADYBIRD_ENABLE_LTO AND LAGOM_USE_LINKER STREQUAL "lld" AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND NOT WIN32)
+     # The static libraries of vcpkg are bitcode in such a build, which rustc needs LLD to link.
+     list(APPEND RUSTC_TARGET_FLAGS -Clink-arg=-fuse-ld=lld)
+@@ -11,6 +11,8 @@
+         list(APPEND RUSTC_TARGET_FLAGS -Clinker-features=-lld)
+     endif()
+ endif()
 +separate_arguments(distribution_rustflags UNIX_COMMAND "$ENV{RUSTFLAGS}")
 +list(APPEND RUSTC_TARGET_FLAGS ${distribution_rustflags})
  list(JOIN RUSTC_TARGET_FLAGS " " RUSTC_TARGET_FLAGS)
  
  # import_rust_crate(MANIFEST_PATH path/to/Cargo.toml CRATE_NAME name [PANIC_UNWIND] [NO_DEFAULT_FEATURES]
-@@ -438,6 +434,7 @@
+@@ -450,6 +452,7 @@
      endif()
  
      set(cargo_common_flags
