@@ -72,6 +72,7 @@ CRATES="
 	blowfish@0.9.1
 	buffer-redux@1.1.0
 	bumpalo@3.20.3
+	bytecount@0.6.9
 	bytemuck@1.25.2
 	bytemuck_derive@1.12.1
 	byteorder-lite@0.1.0
@@ -133,6 +134,7 @@ CRATES="
 	core-graphics@0.23.2
 	core_detect@1.0.0
 	coset@0.4.2
+	cow-utils@0.1.3
 	cpp_demangle@0.5.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
@@ -284,13 +286,17 @@ CRATES="
 	hybrid-array@0.4.15
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
-	icu_collections@2.3.0
-	icu_locale_core@2.3.0
-	icu_normalizer@2.3.0
-	icu_normalizer_data@2.3.0
-	icu_properties@2.3.0
-	icu_properties_data@2.3.0
-	icu_provider@2.3.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_locale_fallback@2.4.0
+	icu_locale_fallback_data@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	icu_segmenter@2.4.0
+	icu_segmenter_data@2.4.0
 	id-arena@2.3.0
 	idea@0.5.1
 	ident_case@1.0.1
@@ -364,9 +370,11 @@ CRATES="
 	no-std-compat@0.4.1
 	nohash-hasher@0.2.0
 	nom@8.0.0
+	nonmax@0.5.5
 	ntapi@0.4.3
 	num-bigint-dig@0.8.6
 	num-bigint@0.4.8
+	num-bigint@0.5.1
 	num-complex@0.4.6
 	num-integer@0.1.47
 	num-iter@0.1.46
@@ -414,6 +422,20 @@ CRATES="
 	ordered-float@5.5.0
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
+	oxc_allocator@0.161.0
+	oxc_ast@0.161.0
+	oxc_ast_macros@0.161.0
+	oxc_ast_visit@0.161.0
+	oxc_data_structures@0.161.0
+	oxc_diagnostics@0.161.0
+	oxc_ecmascript@0.161.0
+	oxc_estree@0.161.0
+	oxc_index@5.0.1
+	oxc_parser@0.161.0
+	oxc_regular_expression@0.161.0
+	oxc_span@0.161.0
+	oxc_str@0.161.0
+	oxc_syntax@0.161.0
 	p256@0.13.2
 	p384@0.13.1
 	p521@0.13.3
@@ -489,6 +511,7 @@ CRATES="
 	regex-automata@0.4.18
 	regex-syntax@0.8.11
 	regex@1.13.1
+	relative-path@2.1.0
 	renderdoc-sys@1.1.0
 	replace_with@0.1.8
 	resvg@0.50.0
@@ -502,6 +525,9 @@ CRATES="
 	robust@1.2.0
 	ron@0.12.2
 	roxmltree@0.21.1
+	rquickjs-core@0.15.0
+	rquickjs-sys@0.15.0
+	rquickjs@0.15.0
 	rsa@0.9.10
 	rustc-demangle@0.1.28
 	rustc-hash@1.1.0
@@ -533,6 +559,7 @@ CRATES="
 	self_cell@1.3.0
 	semver@1.0.28
 	send_wrapper@0.6.0
+	seq-macro@0.3.6
 	serde@1.0.230
 	serde_bytes@0.11.19
 	serde_core@1.0.230
@@ -564,6 +591,7 @@ CRATES="
 	slotmap@1.1.1
 	smallvec@1.16.2
 	smartstring@1.0.1
+	smawk@0.3.3
 	smed-client@0.2.1
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
@@ -588,12 +616,14 @@ CRATES="
 	syn@2.0.119
 	syn@3.0.6
 	synstructure@0.13.2
+	synstructure@0.14.0
 	sys-locale@0.3.2
 	sysinfo@0.40.1
 	tap@1.0.1
 	target-lexicon@0.13.5
 	tempfile@3.27.0
 	termcolor@1.4.1
+	textwrap@0.16.4
 	thin-vec@0.2.21
 	thiserror-impl@1.0.69
 	thiserror-impl@2.0.21
@@ -604,7 +634,7 @@ CRATES="
 	tiny-keccak@2.0.2
 	tiny-skia-path@0.12.0
 	tiny-skia@0.12.0
-	tinystr@0.8.4
+	tinystr@0.8.5
 	tinyvec@1.13.3
 	tokio@1.53.2
 	toml@0.9.12+spec-1.1.0
@@ -630,6 +660,7 @@ CRATES="
 	unarray@0.1.4
 	unicode-bidi@0.3.18
 	unicode-general-category@1.1.0
+	unicode-id-start@1.5.0
 	unicode-ident@1.0.26
 	unicode-normalization@0.1.26
 	unicode-properties@0.1.5
@@ -765,8 +796,8 @@ CRATES="
 	xkeysym@0.2.1
 	xml-rs@0.8.29
 	xmlparser@0.13.6
-	yoke-derive@0.8.2
-	yoke@0.8.3
+	yoke-derive@0.8.4
+	yoke@0.8.4
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@4.4.0
@@ -784,11 +815,12 @@ CRATES="
 	zeroize@1.9.1
 	zeroize_derive@1.5.0
 	zerotrie@0.2.5
-	zerovec-derive@0.11.6
-	zerovec@0.11.8
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
 	zip@9.1.3
 	zlib-rs@0.6.8
 	zmij@1.0.23
+	zmij_ecma@1.0.23
 	zopfli@0.8.3
 	zstd-safe@7.4.1
 	zstd-sys@2.1.3+zstd.1.5.7
@@ -803,7 +835,7 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-RUST_MIN_VER="1.95.0"
+RUST_MIN_VER="1.98.0"
 
 inherit artcraft desktop xdg
 
@@ -887,7 +919,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-16/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-17/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
