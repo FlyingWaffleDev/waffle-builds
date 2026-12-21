@@ -113,7 +113,7 @@ src_install() {
 	while IFS= read -r -d '' header ; do
 		insinto "/usr/include/skia/${header%/*}"
 		doins "${header}"
-	done < <(find include modules -type f \( -name '*.h' -o -name '*.inc' \) -print0)
+	done < <(find include modules src -type f \( -name '*.h' -o -name '*.inc' \) -print0)
 
 	cat > "${T}/skia.pc" <<-EOF || die
 	prefix=${EPREFIX}/usr

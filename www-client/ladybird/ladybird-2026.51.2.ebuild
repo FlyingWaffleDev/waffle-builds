@@ -509,7 +509,7 @@ RDEPEND="
 	media-libs/libsdl3[wayland=]
 	media-libs/libwebp:=
 	media-libs/opus
-	>=media-libs/skia-148-r2:0=
+	>=media-libs/skia-148-r3:0=
 	<media-libs/skia-149
 	media-libs/vulkan-loader[wayland=]
 	media-video/pipewire
