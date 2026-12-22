@@ -572,7 +572,7 @@ src_prepare() {
 	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/medium-pages.diff"
 	popd > /dev/null || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
-	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-av1}.patch
+	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-av1,vulkan-1.4.370}.patch
 	popd > /dev/null || die
 	cd "${WORKDIR}/pdfjs" || die
 	eapply "${FILESDIR}/${P}-pdfjs.patch"
