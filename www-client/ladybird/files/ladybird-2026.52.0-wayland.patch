@@ -3,7 +3,7 @@ Guard the source selection as well so cached detection cannot re-enable it.
 
 --- a/Meta/CMake/cmake_options.cmake
 +++ b/Meta/CMake/cmake_options.cmake
-@@ -33,6 +33,7 @@
+@@ -35,6 +35,7 @@
  endif()
  
  option(ENABLE_GUI_TARGETS "Enable building GUI targets" ON)
@@ -30,10 +30,10 @@ Guard the source selection as well so cached detection cannot re-enable it.
      pkg_check_modules(XCB_ICCCM REQUIRED IMPORTED_TARGET xcb-icccm)
  endif()
  
-@@ -99,13 +101,13 @@
+@@ -111,13 +113,13 @@
  if (LINUX AND NOT ANDROID)
      target_sources(ladybird_impl PRIVATE DefaultBrowserLinux.cpp ExternalURLActivationToken.cpp ExternalURLHandler.cpp X11Window.cpp X11Window.h)
-     target_link_libraries(ladybird_impl PRIVATE LibThreading PkgConfig::GIO PkgConfig::XCB_ICCCM)
+     target_link_libraries(ladybird_impl PRIVATE LibThreading Qt::DBus PkgConfig::GIO PkgConfig::XCB_ICCCM)
 -    if (WAYLAND_CLIENT_FOUND)
 +    if (ENABLE_WAYLAND AND WAYLAND_CLIENT_FOUND)
          target_sources(ladybird_impl PRIVATE WaylandWindow.cpp WaylandWindow.h)
@@ -46,7 +46,7 @@ Guard the source selection as well so cached detection cannot re-enable it.
          pkg_get_variable(WAYLAND_SCANNER_EXECUTABLE wayland-scanner wayland_scanner)
  
          # xdg-activation-v1.xml comes from the wayland-protocols:
-@@ -139,7 +141,7 @@
+@@ -154,7 +156,7 @@
          target_compile_definitions(ladybird_impl PRIVATE LADYBIRD_HAS_WAYLAND_ACTIVATION)
      endif()
  
@@ -55,7 +55,7 @@ Guard the source selection as well so cached detection cannot re-enable it.
          target_sources(ladybird_impl PRIVATE
              WaylandGpu.cpp
              WaylandGpu.h
-@@ -147,7 +149,7 @@
+@@ -162,7 +164,7 @@
              WaylandPageSurface.h
          )
          target_compile_definitions(ladybird_impl PUBLIC LADYBIRD_HAS_WAYLAND_GPU_QUERY)

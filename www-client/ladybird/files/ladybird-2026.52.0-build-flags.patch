@@ -3,7 +3,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
 
 --- a/Meta/CMake/compile_options.cmake
 +++ b/Meta/CMake/compile_options.cmake
-@@ -77,8 +77,6 @@
+@@ -85,8 +85,6 @@
      # FIXME: Remove this branch once -march=native is supported.
  elseif (NOT CMAKE_CROSSCOMPILING)
      # In all other cases, compile for the native architecture of the host system.
@@ -12,7 +12,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
  endif()
  
  # Stack walks such as the crash handler's follow frame pointers. Apple platforms keep them by default, and Windows
-@@ -107,7 +105,6 @@
+@@ -115,7 +113,6 @@
  add_cxx_compile_options(-Wno-unused-command-line-argument)
  add_cxx_only_compile_options(-Wno-user-defined-literals)
  
@@ -20,7 +20,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
  
  if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
      add_cxx_compile_options(-Wpadded-bitfield)
-@@ -298,7 +295,6 @@
+@@ -304,7 +301,6 @@
      endif()
  elseif (CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
      if (NOT MSVC)
@@ -28,7 +28,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
          add_cxx_compile_options(-g1)
      else()
          # Add OPT:REF either way as it doesn't impact debugging experience negatively and decreases binary size
-@@ -313,7 +309,6 @@
+@@ -319,7 +315,6 @@
      endif()
  elseif (CMAKE_BUILD_TYPE STREQUAL "Release")
      if (NOT MSVC)
@@ -53,25 +53,26 @@ Only use a Rust compiler cache when the user explicitly selects one.
  if (NOT DEFINED CACHE{RUST_TARGET_TRIPLE})
 --- a/Meta/CMake/rust_crate.cmake
 +++ b/Meta/CMake/rust_crate.cmake
-@@ -3,7 +3,7 @@
- include(rust_toolchain)
+@@ -14,7 +14,7 @@
+ endif()
  
  # Compiler flags shared by Rust libraries, binaries, and tests.
--set(RUSTC_TARGET_FLAGS -Dwarnings -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS} ${RUSTC_TARGET_PGO_FLAGS})
-+set(RUSTC_TARGET_FLAGS -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS} ${RUSTC_TARGET_PGO_FLAGS})
- if (LADYBIRD_ENABLE_LTO AND LAGOM_USE_LINKER STREQUAL "lld" AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND NOT WIN32)
-     # The static libraries of vcpkg are bitcode in such a build, which rustc needs LLD to link.
-     list(APPEND RUSTC_TARGET_FLAGS -Clink-arg=-fuse-ld=lld)
-@@ -11,6 +11,8 @@
+-set(RUSTC_TARGET_FLAGS -Dwarnings -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS})
++set(RUSTC_TARGET_FLAGS -Csymbol-mangling-version=v0 ${RUSTC_TARGET_CPU_FLAGS} ${RUSTC_TARGET_FRAME_POINTER_FLAGS})
+ if (BUILD_SHARED_LIBS)
+     list(APPEND RUSTC_TARGET_FLAGS --cfg ladybird_shared_libs)
+ endif()
+@@ -25,6 +25,9 @@
          list(APPEND RUSTC_TARGET_FLAGS -Clinker-features=-lld)
      endif()
  endif()
++
 +separate_arguments(distribution_rustflags UNIX_COMMAND "$ENV{RUSTFLAGS}")
 +list(APPEND RUSTC_TARGET_FLAGS ${distribution_rustflags})
- list(JOIN RUSTC_TARGET_FLAGS " " RUSTC_TARGET_FLAGS)
  
- # import_rust_crate(MANIFEST_PATH path/to/Cargo.toml CRATE_NAME name [PANIC_UNWIND] [NO_DEFAULT_FEATURES]
-@@ -450,6 +452,7 @@
+ # The binaries of build_rust_binary() link none of the instrumented C++ code, and rustc keeps all of the code of an
+ # instrumented binary, which then names the C++ symbols that WITHOUT_UNREACHED_CXX_SYMBOLS leaves out.
+@@ -511,6 +514,7 @@
      endif()
  
      set(cargo_common_flags

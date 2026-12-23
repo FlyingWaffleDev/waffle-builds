@@ -28,7 +28,7 @@ CRATES="
 	android_system_properties@0.1.6
 	anyhow@1.0.104
 	arbitrary@1.5.0
-	arboard@3.6.1
+	arboard@3.7.0
 	argon2@0.5.3
 	arrayref@0.3.9
 	arrayvec@0.7.8
@@ -36,7 +36,7 @@ CRATES="
 	ash@0.38.0+1.3.281
 	async-broadcast@0.7.2
 	async-channel@2.5.0
-	async-executor@1.14.0
+	async-executor@1.14.1
 	async-fs@2.2.0
 	async-io@2.6.0
 	async-lock@3.4.2
@@ -78,6 +78,7 @@ CRATES="
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
+	cadmpeg-codec-creo@0.7.3
 	cadmpeg-codec-freecad@0.7.3
 	cadmpeg-codec-iges@0.7.3
 	cadmpeg-codec-rhino@0.7.3
@@ -113,7 +114,7 @@ CRATES="
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
 	cipher@0.4.4
-	clipboard-win@5.4.1
+	clipboard-win@5.5.0
 	cmac@0.7.2
 	cobs@0.3.0
 	codespan-reporting@0.13.1
@@ -201,7 +202,6 @@ CRATES="
 	ed25519@2.2.3
 	either@1.19.0
 	elliptic-curve@0.13.8
-	embed-resource@3.0.12
 	embedded-io@0.4.0
 	embedded-io@0.6.1
 	encoding_rs@0.8.42
@@ -218,7 +218,8 @@ CRATES="
 	fastrand@2.5.0
 	fax@0.2.7
 	fdeflate@0.3.7
-	fearless_simd@0.4.1
+	fearless_simd@1.3.0
+	fearless_simd_macros@0.1.0
 	ff@0.13.1
 	fiat-crypto@0.2.9
 	find-msvc-tools@0.1.14
@@ -228,7 +229,7 @@ CRATES="
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
-	font-types@0.12.6
+	font-types@0.12.7
 	fontdb@0.24.0
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
@@ -246,8 +247,6 @@ CRATES="
 	futures-util@0.3.34
 	futures@0.3.34
 	generic-array@0.14.7
-	gerber-types@0.7.0
-	gerber_parser@0.5.0
 	gethostname@1.1.0
 	getrandom@0.2.17
 	getrandom@0.3.4
@@ -257,7 +256,7 @@ CRATES="
 	gimli@0.33.0
 	gimli@0.34.0
 	gl_generator@0.14.0
-	glifo@0.3.0
+	glifo@0.5.0
 	glow@0.17.0
 	gltf-derive@1.4.1
 	gltf-json@1.4.1
@@ -272,6 +271,7 @@ CRATES="
 	guillotiere@0.7.0
 	half@2.7.1
 	harfrust@0.12.0
+	harfrust@0.15.0
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
@@ -330,8 +330,6 @@ CRATES="
 	khronos-egl@6.0.0
 	khronos_api@3.1.0
 	kurbo@0.13.1
-	lazy-regex-proc_macros@3.6.2
-	lazy-regex@3.6.2
 	lazy_static@1.5.1
 	leb128fmt@0.1.0
 	libc@0.2.190
@@ -345,7 +343,7 @@ CRATES="
 	litemap@0.8.3
 	litrs@1.0.0
 	lock_api@0.4.14
-	log@0.4.34
+	log@0.4.35
 	mach2@0.6.0
 	maybe-owned@0.3.4
 	md-5@0.10.6
@@ -360,8 +358,6 @@ CRATES="
 	moxcms@0.8.1
 	muda@0.21.2
 	multiversion_no_op@1.0.0
-	naga-types@30.0.2
-	naga@30.0.2
 	ndk-context@0.1.1
 	ndk-sys@0.6.0+11769913
 	ndk@0.9.0
@@ -455,7 +451,7 @@ CRATES="
 	phf_shared@0.14.0
 	pico-args@0.5.0
 	pin-project-internal@1.1.13
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pin-project@1.1.13
 	piper@0.2.5
 	pkcs1@0.7.5
@@ -500,6 +496,7 @@ CRATES="
 	rayon-core@1.13.0
 	rayon@1.12.0
 	read-fonts@0.41.0
+	read-fonts@0.46.0
 	recvmsg@1.0.0
 	redox_syscall@0.4.1
 	redox_syscall@0.5.18
@@ -523,7 +520,7 @@ CRATES="
 	ring@0.17.14
 	ripemd@0.1.3
 	robust@1.2.0
-	ron@0.12.2
+	ron@0.12.3
 	roxmltree@0.21.1
 	rquickjs-core@0.15.0
 	rquickjs-sys@0.15.0
@@ -586,7 +583,7 @@ CRATES="
 	simdutf8@0.1.5
 	simplecss@0.2.2
 	siphasher@1.0.4
-	skrifa@0.44.0
+	skrifa@0.49.0
 	slab@0.4.12
 	slotmap@1.1.1
 	smallvec@1.16.2
@@ -609,8 +606,6 @@ CRATES="
 	static_assertions@1.1.0
 	strict-num@0.1.1
 	strsim@0.11.1
-	strum@0.27.2
-	strum_macros@0.27.2
 	subtle@2.6.1
 	svgtypes@0.16.2
 	syn@2.0.119
@@ -636,7 +631,7 @@ CRATES="
 	tiny-skia@0.12.0
 	tinystr@0.8.5
 	tinyvec@1.13.3
-	tokio@1.53.2
+	tokio@1.54.1
 	toml@0.9.12+spec-1.1.0
 	toml@1.1.8+spec-1.1.0
 	toml_datetime@0.7.5+spec-1.1.0
@@ -677,11 +672,9 @@ CRATES="
 	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	uuid@1.27.0
-	vello_common@0.2.0
-	vello_cpu@0.2.0
+	vello_common@0.4.0
+	vello_cpu@0.4.0
 	version_check@0.9.5
-	vswhom-sys@0.1.3
-	vswhom@0.1.0
 	walkdir@2.5.0
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.4+wasi-0.2.12
@@ -728,15 +721,6 @@ CRATES="
 	webbrowser@1.2.4
 	webpki-root-certs@1.0.10
 	weezl@0.1.12
-	wgpu-core-deps-apple@30.0.2
-	wgpu-core-deps-emscripten@30.0.2
-	wgpu-core-deps-wasm@30.0.2
-	wgpu-core-deps-windows-linux-android@30.0.2
-	wgpu-core@30.0.2
-	wgpu-hal@30.0.2
-	wgpu-naga-bridge@30.0.2
-	wgpu-types@30.0.2
-	wgpu@30.0.2
 	widestring@1.2.1
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
@@ -835,6 +819,20 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
+declare -A GIT_CRATES=(
+	[naga]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/naga'
+	[naga-types]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/naga-types'
+	[wgpu]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu'
+	[wgpu-core]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-core'
+	[wgpu-core-deps-apple]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-core/platform-deps/apple'
+	[wgpu-core-deps-emscripten]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-core/platform-deps/emscripten'
+	[wgpu-core-deps-wasm]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-core/platform-deps/wasm'
+	[wgpu-core-deps-windows-linux-android]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-core/platform-deps/windows-linux-android'
+	[wgpu-hal]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-hal'
+	[wgpu-naga-bridge]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-naga-bridge'
+	[wgpu-types]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-types'
+)
+
 RUST_MIN_VER="1.98.0"
 
 inherit artcraft desktop xdg
@@ -897,6 +895,45 @@ DOCS=( README.md ATTRIBUTION.md NOTICE THIRD-PARTY-LICENSES.txt LICENSE-BRAND )
 
 QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 
+src_prepare() {
+	default
+	use binary && return
+
+	# Preserve lockfile identities with per-revision directory sources.
+	local crate crate_uri commit crate_dir source_dir vendor_dir manifest
+	local -A sources=()
+	for crate in "${!GIT_CRATES[@]}"; do
+		sed -i "/^${crate} = /d" "${ECARGO_HOME}/config.toml" || die
+		IFS=';' read -r crate_uri commit crate_dir <<< "${GIT_CRATES[${crate}]}"
+		crate_dir="${crate_dir//%commit%/${commit}}"
+		source_dir="${WORKDIR}/${crate_dir%%/*}"
+		crate_dir="${WORKDIR}/${crate_dir}"
+		vendor_dir="${WORKDIR}/git-${commit}-vendor"
+		mkdir -p "${vendor_dir}" || die
+		manifest="${crate_dir}/Cargo.toml"
+		# Directory sources must still find the original workspace for inheritance.
+		if [[ ${crate_dir} != ${source_dir} ]] &&
+			grep -Eq '(\.workspace[[:space:]]*=|workspace[[:space:]]*=[[:space:]]*true)' "${manifest}"; then
+			sed -i "/^\[package\]/a workspace = \"${source_dir}\"" "${manifest}" || die
+		fi
+		printf '%s\n' '{"files":{},"package":null}' \
+			> "${crate_dir}/.cargo-checksum.json" || die
+		ln -s "${crate_dir}" "${vendor_dir}/${crate_dir##*/}" || die
+
+		[[ ${sources[${commit}]} ]] && continue
+		sources[${commit}]=1
+		cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
+			[source.git-${commit}]
+			git = "${crate_uri}"
+			rev = "${commit}"
+			replace-with = "git-${commit}-vendor"
+
+			[source.git-${commit}-vendor]
+			directory = "${vendor_dir}"
+		EOF
+	done
+}
+
 src_configure() {
 	artcraft_src_configure --package ${PN} --package ${PN}-cli \
 		--bin ${PN} --bin ${PN}-cli-bundle --locked
@@ -919,7 +956,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-22/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-23/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"

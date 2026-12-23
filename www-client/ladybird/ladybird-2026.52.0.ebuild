@@ -455,6 +455,7 @@ HSTS_COMMIT="ba9567c435afe2bb2e71d1a348b3c65790a572db"
 PDFJS_VERSION="6.5.438"
 MIMALLOC_VERSION="2.2.7"
 FFMPEG_VERSION="9.1"
+NOTO_EMOJI_COMMIT="8998f5dd683424a73e2314a8c1f1e359c19e8742"
 DESCRIPTION="Truly independent web browser (alpha)"
 HOMEPAGE="https://ladybird.org/ https://github.com/LadybirdBrowser/ladybird"
 SRC_URI="
@@ -469,6 +470,10 @@ SRC_URI="
 	https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz
 	https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz
 	https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz
+	https://raw.githubusercontent.com/googlefonts/noto-emoji/${NOTO_EMOJI_COMMIT}/fonts/Noto-COLRv1.ttf
+		-> noto-emoji-${NOTO_EMOJI_COMMIT}-Noto-COLRv1.ttf
+	https://raw.githubusercontent.com/googlefonts/noto-emoji/${NOTO_EMOJI_COMMIT}/fonts/LICENSE
+		-> noto-emoji-${NOTO_EMOJI_COMMIT}-LICENSE
 	${CARGO_CRATE_URIS}
 "
 
@@ -493,7 +498,7 @@ RDEPEND="
 	dev-libs/openssl:=
 	dev-libs/simdjson:=
 	dev-libs/zmij:=
-	>=dev-qt/qtbase-6.10:6[X,gui,network,opengl,wayland=,widgets]
+	>=dev-qt/qtbase-6.10:6[X,dbus,gui,network,opengl,wayland=,widgets]
 	>=dev-qt/qtpositioning-6.10:6
 	media-fonts/liberation-fonts
 	media-libs/dav1d:=
@@ -569,7 +574,7 @@ src_prepare() {
 	cmake_src_prepare
 	mv "${WORKDIR}/mimalloc-${MIMALLOC_VERSION}" mimalloc || die
 	pushd mimalloc > /dev/null || die
-	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/medium-pages.diff"
+	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/"{medium-pages,reseed-heaps}.diff
 	popd > /dev/null || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
 	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-av1,vulkan-1.4.370}.patch
@@ -577,6 +582,13 @@ src_prepare() {
 	cd "${WORKDIR}/pdfjs" || die
 	eapply "${FILESDIR}/${P}-pdfjs.patch"
 	cd "${S}" || die
+
+	# Preseed upstream's pinned COLRv1 font; Gentoo's noto-emoji omits this file.
+	local noto_cache="${BUILD_DIR}/caches/NotoEmoji/${NOTO_EMOJI_COMMIT}"
+	mkdir -p "${noto_cache}" || die
+	cp "${DISTDIR}/noto-emoji-${NOTO_EMOJI_COMMIT}-Noto-COLRv1.ttf" \
+		"${noto_cache}/Noto-COLRv1.ttf" || die
+	cp "${DISTDIR}/noto-emoji-${NOTO_EMOJI_COMMIT}-LICENSE" "${noto_cache}/LICENSE" || die
 
 	mkdir -p "${BUILD_DIR}/caches/"{HSTSPreload,FFmpegHeaders} "${WORKDIR}/include/wuffs" || die
 	# Headers for upstream's optional system-codec adapters; these are never built.
