@@ -78,19 +78,19 @@ CRATES="
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
-	cadmpeg-codec-creo@0.7.3
-	cadmpeg-codec-freecad@0.7.3
-	cadmpeg-codec-iges@0.7.3
-	cadmpeg-codec-rhino@0.7.3
-	cadmpeg-codec-step@0.7.3
-	cadmpeg-codec-usd@0.7.3
-	cadmpeg-container@0.7.3
-	cadmpeg-core@0.7.3
-	cadmpeg-derive@0.7.3
-	cadmpeg-ir@0.7.3
-	cadmpeg-measure@0.7.3
-	cadmpeg-registry@0.7.3
-	cadmpeg-tessellate@0.7.3
+	cadmpeg-codec-creo@0.7.13
+	cadmpeg-codec-freecad@0.7.13
+	cadmpeg-codec-iges@0.7.13
+	cadmpeg-codec-rhino@0.7.13
+	cadmpeg-codec-step@0.7.13
+	cadmpeg-codec-usd@0.7.13
+	cadmpeg-container@0.7.13
+	cadmpeg-core@0.7.13
+	cadmpeg-derive@0.7.13
+	cadmpeg-ir@0.7.13
+	cadmpeg-measure@0.7.13
+	cadmpeg-registry@0.7.13
+	cadmpeg-tessellate@0.7.13
 	calloop-wayland-source@0.3.0
 	calloop-wayland-source@0.4.1
 	calloop@0.13.0
