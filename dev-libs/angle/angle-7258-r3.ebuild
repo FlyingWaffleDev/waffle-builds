@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{11..15} )
 inherit cmake python-any-r1
 
 MY_COMMIT="d9fc4a372074b1079c193c422fc4a180e79b6636"
-LADYBIRD_VERSION="2026.50.2"
+LADYBIRD_VERSION="2026.52.1"
 WEBKIT_COMMIT="0742522b24152262b04913242cb0b3c48de92ba0"
 ZLIB_COMMIT="4028ebf8710ee39d2286cb0f847f9b95c59f84d8"
 ZLIB_URI="https://chromium.googlesource.com/chromium/src/third_party/zlib/+/${ZLIB_COMMIT}/google"
@@ -28,7 +28,8 @@ SRC_URI="
 S="${WORKDIR}/angle-${MY_COMMIT}"
 
 LICENSE="BSD ZLIB"
-SLOT="0/${PV}"
+# Track Ladybird's patch level as well as ANGLE's branch in ABI rebuilds.
+SLOT="0/${PV}.3"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
@@ -51,7 +52,11 @@ src_unpack() {
 
 src_prepare() {
 	local port="${WORKDIR}/ladybird-${LADYBIRD_VERSION}/Meta/CMake/vcpkg/overlay-ports/angle"
-	eapply "${port}"/001-fix-builder-error.patch "${port}"/002-bsd-support.patch
+	eapply "${port}/001-fix-builder-error.patch" \
+		"${port}/002-bsd-support.patch" \
+		"${port}/003-metal-depth-upload-size.patch" \
+		"${port}/004-ignore-image-height-in-2d-uploads.patch" \
+		"${port}/005-metal-compressed-upload-pitch.patch"
 	cp -r "${port}/cmake-buildsystem/". . || die
 	cp "${port}/unofficial-angle-config.cmake" . || die
 	cp "${DISTDIR}/${PN}-webkit-${WEBKIT_COMMIT}-include-CMakeLists.txt" include/CMakeLists.txt || die

@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{11..15} )
 RUST_MIN_VER="1.98.0"
 CRATES="
-	adblock@0.13.5
+	adblock@0.14.0
 	addr@0.15.6
 	adler2@2.0.1
 	aead@0.5.2
@@ -37,10 +37,11 @@ CRATES="
 	autocfg@1.5.0
 	base16ct@1.0.0
 	base64@0.22.1
+	base64@0.23.1
 	base64ct@1.8.3
 	bindgen@0.72.1
 	bitflags@1.3.2
-	bitflags@2.11.0
+	bitflags@2.13.2
 	block-buffer@0.10.4
 	block-buffer@0.12.1
 	block-padding@0.3.3
@@ -59,6 +60,7 @@ CRATES="
 	cesu8@1.1.0
 	cexpr@0.6.0
 	cfg-if@1.0.4
+	cfg_aliases@0.2.2
 	chacha20@0.9.1
 	chacha20poly1305@0.10.1
 	chardetng@1.0.0
@@ -92,7 +94,7 @@ CRATES="
 	ctr@0.9.2
 	ctutils@0.4.8
 	curve25519-dalek-derive@0.1.1
-	curve25519-dalek@4.1.3
+	curve25519-dalek@5.1.0
 	dasp_sample@0.11.0
 	data-encoding@2.11.1
 	defmt-macros@1.2.0
@@ -104,7 +106,7 @@ CRATES="
 	digest@0.10.7
 	digest@0.11.3
 	displaydoc@0.2.5
-	dtls@0.17.3
+	dtls@0.17.5
 	ecdsa@0.17.0
 	either@1.16.0
 	elliptic-curve@0.14.3
@@ -117,7 +119,6 @@ CRATES="
 	fastrand@2.5.0
 	fdeflate@0.3.7
 	ff@0.14.0
-	fiat-crypto@0.2.9
 	fiat-crypto@0.3.0
 	find-msvc-tools@0.1.14
 	flatbuffers@25.12.19
@@ -167,7 +168,7 @@ CRATES="
 	idna_adapter@1.2.2
 	indexmap@2.13.1
 	inout@0.1.4
-	interceptor@0.17.3
+	interceptor@0.17.5
 	ipnet@2.12.2
 	is_terminal_polyfill@1.70.2
 	itertools@0.13.0
@@ -198,8 +199,8 @@ CRATES="
 	log@0.4.29
 	mach2@0.4.3
 	md-5@0.10.6
-	memchr@2.8.0
-	memoffset@0.7.1
+	memchr@2.8.4
+	memoffset@0.9.1
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
@@ -210,7 +211,7 @@ CRATES="
 	ndk-context@0.1.1
 	ndk-sys@0.5.0+25.2.9519653
 	ndk@0.8.0
-	nix@0.26.4
+	nix@0.31.4
 	nom@7.1.3
 	num-bigint@0.4.8
 	num-bigint@0.5.1
@@ -234,7 +235,6 @@ CRATES="
 	pem@3.0.6
 	percent-encoding@2.3.2
 	pin-project-lite@0.2.17
-	pin-utils@0.1.1
 	pkcs8@0.11.0
 	pkg-config@0.3.34
 	png@0.18.1
@@ -270,17 +270,17 @@ CRATES="
 	rayon@1.12.0
 	rcgen@0.13.2
 	redox_syscall@0.5.18
-	regex-automata@0.4.14
+	regex-automata@0.4.19
 	regex-lite@0.1.9
-	regex-syntax@0.8.10
-	regex@1.12.3
+	regex-syntax@0.8.12
+	regex@1.13.2
 	rend@0.5.4
 	rfc6979@0.6.0
 	ring@0.17.14
 	rkyv@0.8.18
 	rkyv_derive@0.8.18
-	rtcp@0.17.3
-	rtp@0.17.3
+	rtcp@0.17.5
+	rtp@0.17.5
 	rustc-demangle@0.1.28
 	rustc-hash@2.1.2
 	rustc_version@0.4.1
@@ -292,14 +292,14 @@ CRATES="
 	rustversion@1.0.23
 	same-file@1.0.6
 	scopeguard@1.2.0
-	sdp@0.17.3
+	sdp@0.17.5
 	seahash@4.1.0
 	sec1@0.8.1
 	semver@1.0.28
-	serde@1.0.228
-	serde_core@1.0.228
-	serde_derive@1.0.228
-	serde_json@1.0.149
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_json@1.0.157
 	serde_spanned@1.1.1
 	serdect@0.4.3
 	sha1@0.10.7
@@ -319,7 +319,7 @@ CRATES="
 	spki@0.8.1
 	stable_deref_trait@1.2.1
 	strsim@0.11.1
-	stun@0.17.3
+	stun@0.17.5
 	substring@1.4.5
 	subtle@2.6.1
 	syn@2.0.117
@@ -337,6 +337,7 @@ CRATES="
 	tinystr@0.8.5
 	tinyvec@1.13.3
 	tokio-macros@2.7.2
+	tokio-rustls@0.26.6
 	tokio-util@0.7.20
 	tokio@1.54.1
 	toml@0.9.12+spec-1.1.0
@@ -345,7 +346,7 @@ CRATES="
 	toml_edit@0.25.13+spec-1.1.0
 	toml_parser@1.1.2+spec-1.1.0
 	toml_writer@1.1.1+spec-1.1.0
-	turn@0.17.3
+	turn@0.17.5
 	typenum@1.20.1
 	ucd-parse@0.1.13
 	unicase@2.10.0
@@ -373,14 +374,14 @@ CRATES="
 	wasm-metadata@0.244.0
 	wasmparser@0.244.0
 	web-sys@0.3.106
-	webrtc-data@0.17.3
-	webrtc-ice@0.17.3
-	webrtc-mdns@0.17.3
-	webrtc-media@0.17.3
-	webrtc-sctp@0.17.3
-	webrtc-srtp@0.17.3
-	webrtc-util@0.17.3
-	webrtc@0.17.3
+	webrtc-data@0.17.5
+	webrtc-ice@0.17.5
+	webrtc-mdns@0.17.5
+	webrtc-media@0.17.5
+	webrtc-sctp@0.17.5
+	webrtc-srtp@0.17.5
+	webrtc-util@0.17.5
+	webrtc@0.17.5
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
@@ -429,7 +430,7 @@ CRATES="
 	wit-parser@0.244.0
 	wnaf@0.14.1
 	writeable@0.6.4
-	x25519-dalek@2.0.1
+	x25519-dalek@3.0.0
 	x509-parser@0.16.0
 	yasna@0.5.2
 	yoke-derive@0.8.4
@@ -440,7 +441,6 @@ CRATES="
 	zerofrom-derive@0.1.7
 	zerofrom@0.1.7
 	zeroize@1.9.1
-	zeroize_derive@1.5.0
 	zerotrie@0.2.5
 	zerovec-derive@0.11.7
 	zerovec@0.11.9
@@ -491,7 +491,7 @@ RDEPEND="
 	dev-cpp/cpptrace
 	>=dev-cpp/simdutf-9.3.3:=
 	dev-db/sqlite:3
-	>=dev-libs/angle-7258-r2:0=
+	>=dev-libs/angle-7258-r3:0=
 	<dev-libs/angle-7259
 	~dev-libs/icu-78.3:=
 	dev-libs/libedit
