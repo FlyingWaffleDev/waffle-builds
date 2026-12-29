@@ -833,7 +833,7 @@ declare -A GIT_CRATES=(
 	[wgpu-types]='https://github.com/gfx-rs/wgpu;b658cd09d1bbf66c65bd7cdcbd74647982ed9930;wgpu-%commit%/wgpu-types'
 )
 
-RUST_MIN_VER="1.98.0"
+RUST_MIN_VER="1.100.0"
 
 inherit artcraft desktop xdg
 
@@ -956,7 +956,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-27/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-29/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
