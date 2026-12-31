@@ -35,6 +35,7 @@ RDEPEND="
 	>=media-libs/vulkan-loader-1.3.204
 	>=sys-devel/gcc-14:*[cxx]
 	>=sys-libs/glibc-2.39
+	x11-libs/libXScrnSaver
 	>=x11-libs/libX11-1.8.7
 	x11-libs/libdrm
 	>=x11-libs/libxcb-1.15

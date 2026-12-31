@@ -1,0 +1,15 @@
+Include the CPU-specific source sets in the installed standalone skcms archive.
+GN normally keeps these objects beside a static library for its own final links,
+but external consumers only receive libskcms.a. Without them an amd64 consumer
+of skcms_Transform fails to link the Haswell and Skylake run_program functions.
+
+--- a/modules/skcms/BUILD.gn
++++ b/modules/skcms/BUILD.gn
+@@ -81,6 +81,7 @@
+ }
+ 
+ static_library("skcms") {
++  complete_static_lib = true
+   cflags = []
+   if (!is_win || is_clang) {
+     cflags += [ "-std=c11" ]

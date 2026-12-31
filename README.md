@@ -125,6 +125,6 @@ with its codec selection and Vulkan decoder patches, and installs the renamed
 libraries privately under `/usr/lib64/ladybird` (or `/usr/lib/ladybird`).
 Gentoo's FFmpeg remains available for additional media codecs. There is no
 separate FFmpeg package to install or maintain in this overlay.
-The source build uses upstream's pinned mimalloc 2 and PDF.js
-distributions because the available repository versions are incompatible.
+The source build uses upstream's pinned PDF.js distribution because the
+available repository version is incompatible.
 

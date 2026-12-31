@@ -38,22 +38,22 @@ Only use a Rust compiler cache when the user explicitly selects one.
          if (LADYBIRD_GENERATE_SYMBOL_FILES)
 --- a/Meta/CMake/rust_toolchain.cmake
 +++ b/Meta/CMake/rust_toolchain.cmake
-@@ -8,12 +8,6 @@
- 
+@@ -10,12 +10,6 @@
+ ladybird_forget_missing_program(RUSTC_WRAPPER "Path to a rustc wrapper program, e.g. sccache")
  if (NOT DEFINED RUSTC_WRAPPER)
      set(RUSTC_WRAPPER "$ENV{RUSTC_WRAPPER}" CACHE FILEPATH "Path to a rustc wrapper program, e.g. sccache")
 -endif()
 -if (NOT RUSTC_WRAPPER)
--    find_program(SCCACHE_PROGRAM sccache)
+-    ladybird_find_program(SCCACHE_PROGRAM sccache)
 -    if (SCCACHE_PROGRAM)
 -        set(RUSTC_WRAPPER "${SCCACHE_PROGRAM}" CACHE FILEPATH "Path to a rustc wrapper program, e.g. sccache" FORCE)
 -    endif()
  endif()
+ ladybird_check_program(RUSTC_WRAPPER)
  
- if (NOT DEFINED CACHE{RUST_TARGET_TRIPLE})
 --- a/Meta/CMake/rust_crate.cmake
 +++ b/Meta/CMake/rust_crate.cmake
-@@ -14,7 +14,7 @@
+@@ -40,7 +40,7 @@
  endif()
  
  # Compiler flags shared by Rust libraries, binaries, and tests.
@@ -62,7 +62,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
  if (BUILD_SHARED_LIBS)
      list(APPEND RUSTC_TARGET_FLAGS --cfg ladybird_shared_libs)
  endif()
-@@ -25,6 +25,9 @@
+@@ -51,6 +51,9 @@
          list(APPEND RUSTC_TARGET_FLAGS -Clinker-features=-lld)
      endif()
  endif()
@@ -72,7 +72,7 @@ Only use a Rust compiler cache when the user explicitly selects one.
  
  # The binaries of build_rust_binary() link none of the instrumented C++ code, and rustc keeps all of the code of an
  # instrumented binary, which then names the C++ symbols that WITHOUT_UNREACHED_CXX_SYMBOLS leaves out.
-@@ -511,6 +514,7 @@
+@@ -1074,6 +1077,7 @@
      endif()
  
      set(cargo_common_flags

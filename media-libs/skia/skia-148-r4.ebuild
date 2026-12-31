@@ -43,6 +43,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-pathops.patch"
 	"${FILESDIR}/${P}-string-exports.patch"
 	"${FILESDIR}/${P}-skcms-exports.patch"
+	"${FILESDIR}/${P}-complete-skcms-archive.patch"
 	"${FILESDIR}/${P}-dmsaa-texture-barrier.patch"
 	"${FILESDIR}/${P}-system-vulkan-headers.patch"
 )

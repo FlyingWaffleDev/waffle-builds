@@ -50,6 +50,7 @@ CRATES="
 	bumpalo@3.20.3
 	bytecheck@0.8.3
 	bytecheck_derive@0.8.3
+	bytemuck@1.25.2
 	byteorder@1.5.0
 	bytes@1.12.1
 	calendrical_calculations@0.2.4
@@ -66,9 +67,6 @@ CRATES="
 	chardetng@1.0.0
 	cipher@0.4.4
 	clang-sys@1.9.1
-	clap@4.6.0
-	clap_builder@4.6.0
-	clap_lex@1.1.0
 	cmov@0.5.4
 	colorchoice@1.0.5
 	combine@4.6.9
@@ -318,7 +316,6 @@ CRATES="
 	socket2@0.6.5
 	spki@0.8.1
 	stable_deref_trait@1.2.1
-	strsim@0.11.1
 	stun@0.17.5
 	substring@1.4.5
 	subtle@2.6.1
@@ -374,6 +371,7 @@ CRATES="
 	wasm-metadata@0.244.0
 	wasmparser@0.244.0
 	web-sys@0.3.106
+	webpki-root-certs@1.0.12
 	webrtc-data@0.17.5
 	webrtc-ice@0.17.5
 	webrtc-mdns@0.17.5
@@ -382,6 +380,7 @@ CRATES="
 	webrtc-srtp@0.17.5
 	webrtc-util@0.17.5
 	webrtc@0.17.5
+	wide@1.8.0
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
@@ -446,6 +445,8 @@ CRATES="
 	zerovec@0.11.9
 	zlib-rs@0.6.8
 	zmij@1.0.21
+	zune-core@0.5.6
+	zune-jpeg@0.5.19
 "
 
 inherit cargo cmake optfeature python-any-r1 rust-toolchain toolchain-funcs xdg
@@ -453,7 +454,6 @@ inherit cargo cmake optfeature python-any-r1 rust-toolchain toolchain-funcs xdg
 LLVM_COMMIT="e54169423e7ee5d8b41c2f1b6f7a59000c901ee0"
 HSTS_COMMIT="ba9567c435afe2bb2e71d1a348b3c65790a572db"
 PDFJS_VERSION="6.5.438"
-MIMALLOC_VERSION="2.2.7"
 FFMPEG_VERSION="9.1"
 NOTO_EMOJI_COMMIT="8998f5dd683424a73e2314a8c1f1e359c19e8742"
 DESCRIPTION="Truly independent web browser (alpha)"
@@ -464,12 +464,13 @@ SRC_URI="
 	https://github.com/google/wuffs-mirror-release-c/archive/refs/tags/v0.3.5.tar.gz -> wuffs-mirror-release-c-0.3.5.tar.gz
 	https://raw.githubusercontent.com/chromium/chromium/${HSTS_COMMIT}/net/http/transport_security_state_static.json -> ${P}-hsts.json
 	https://github.com/mozilla/pdf.js/releases/download/v${PDFJS_VERSION}/pdfjs-${PDFJS_VERSION}-dist.zip
-	https://github.com/microsoft/mimalloc/archive/refs/tags/v${MIMALLOC_VERSION}.tar.gz
-		-> mimalloc-${MIMALLOC_VERSION}.tar.gz
 	https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz
-	https://ffmpeg.org/releases/ffmpeg-6.1.6.tar.xz
-	https://ffmpeg.org/releases/ffmpeg-7.1.5.tar.xz
-	https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz
+	https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n6.1.6.tar.gz
+		-> ffmpeg-6.1.6-github-headers.tar.gz
+	https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n7.1.5.tar.gz
+		-> ffmpeg-7.1.5-github-headers.tar.gz
+	https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n8.1.3.tar.gz
+		-> ffmpeg-8.1.3-github-headers.tar.gz
 	https://raw.githubusercontent.com/googlefonts/noto-emoji/${NOTO_EMOJI_COMMIT}/fonts/Noto-COLRv1.ttf
 		-> noto-emoji-${NOTO_EMOJI_COMMIT}-Noto-COLRv1.ttf
 	https://raw.githubusercontent.com/googlefonts/noto-emoji/${NOTO_EMOJI_COMMIT}/fonts/LICENSE
@@ -493,10 +494,10 @@ RDEPEND="
 	dev-db/sqlite:3
 	>=dev-libs/angle-7258-r3:0=
 	<dev-libs/angle-7259
+	dev-libs/glib:2
 	~dev-libs/icu-78.3:=
 	dev-libs/libedit
 	dev-libs/openssl:=
-	dev-libs/simdjson:=
 	dev-libs/zmij:=
 	>=dev-qt/qtbase-6.10:6[X,dbus,gui,network,opengl,wayland=,widgets]
 	>=dev-qt/qtpositioning-6.10:6
@@ -514,7 +515,7 @@ RDEPEND="
 	media-libs/libsdl3[wayland=]
 	media-libs/libwebp:=
 	media-libs/opus
-	>=media-libs/skia-148-r3:0=
+	>=media-libs/skia-148-r4:0=
 	<media-libs/skia-149
 	media-libs/vulkan-loader[wayland=]
 	media-video/pipewire
@@ -522,6 +523,7 @@ RDEPEND="
 	net-misc/curl[curl_ssl_openssl,http2,ssl,websockets]
 	sys-apps/dbus
 	virtual/zlib
+	x11-libs/libXScrnSaver
 	x11-libs/libdrm
 	x11-libs/libxcb
 	x11-libs/xcb-util-wm
@@ -546,7 +548,6 @@ BDEPEND="
 DOCS=( README.md Documentation/BuildInstructionsLadybird.md )
 PATCHES=(
 	"${FILESDIR}/${P}-build-flags.patch"
-	"${FILESDIR}/${P}-mimalloc.patch"
 	"${FILESDIR}/${P}-private-ffmpeg-rpath.patch"
 	"${FILESDIR}/${P}-wayland.patch"
 )
@@ -558,7 +559,7 @@ pkg_setup() {
 
 src_unpack() {
 	unpack "${P}-source.tar.xz" wuffs-mirror-release-c-0.3.5.tar.gz \
-		"mimalloc-${MIMALLOC_VERSION}.tar.gz" "ffmpeg-${FFMPEG_VERSION}.tar.xz"
+		"ffmpeg-${FFMPEG_VERSION}.tar.xz"
 	# Only libc is needed from the LLVM monorepo.
 	tar -xf "${DISTDIR}/llvm-project-${LLVM_COMMIT}.tar.gz" \
 		"llvm-project-${LLVM_COMMIT}/libc" || die
@@ -572,10 +573,6 @@ src_unpack() {
 
 src_prepare() {
 	cmake_src_prepare
-	mv "${WORKDIR}/mimalloc-${MIMALLOC_VERSION}" mimalloc || die
-	pushd mimalloc > /dev/null || die
-	eapply "${S}/Meta/CMake/vcpkg/overlay-ports/mimalloc/"{medium-pages,reseed-heaps}.diff
-	popd > /dev/null || die
 	pushd "${WORKDIR}/ffmpeg-${FFMPEG_VERSION}" > /dev/null || die
 	eapply "${FILESDIR}/${P}-ffmpeg-"{symbol-versions,vulkan-av1,vulkan-1.4.370}.patch
 	popd > /dev/null || die
@@ -592,7 +589,11 @@ src_prepare() {
 
 	mkdir -p "${BUILD_DIR}/caches/"{HSTSPreload,FFmpegHeaders} "${WORKDIR}/include/wuffs" || die
 	# Headers for upstream's optional system-codec adapters; these are never built.
-	cp "${DISTDIR}/"ffmpeg-{6.1.6,7.1.5,8.1.3}.tar.xz "${BUILD_DIR}/caches/FFmpegHeaders/" || die
+	local version
+	for version in 6.1.6 7.1.5 8.1.3 ; do
+		cp "${DISTDIR}/ffmpeg-${version}-github-headers.tar.gz" \
+			"${BUILD_DIR}/caches/FFmpegHeaders/ffmpeg-${version}.tar.gz" || die
+	done
 	cp "${DISTDIR}/${P}-hsts.json" \
 		"${BUILD_DIR}/caches/HSTSPreload/transport_security_state_static.json" || die
 	cp "${WORKDIR}/wuffs-mirror-release-c-0.3.5/release/c/wuffs-v0.3.c" \
@@ -647,6 +648,8 @@ src_configure() {
 		-DENABLE_VAAPI=ON
 		-DENABLE_WAYLAND=$(usex wayland)
 		-DINCLUDE_WASM_SPEC_TESTS=OFF
+		# Use Cargo directly with Portage's toolchain and offline environment.
+		-DLADYBIRD_CARGO_REPLAY=OFF
 		-DLADYBIRD_ENABLE_CCACHE=OFF
 		-DLADYBIRD_ENABLE_UPDATE_CHECK=OFF
 		-DLADYBIRD_VERSION="${PV}"
