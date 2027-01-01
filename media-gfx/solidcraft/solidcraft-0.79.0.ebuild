@@ -1,4 +1,4 @@
-# Copyright 2026 Gentoo Authors
+# Copyright 2026-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -92,9 +92,7 @@ CRATES="
 	cadmpeg-registry@0.7.13
 	cadmpeg-tessellate@0.7.13
 	calloop-wayland-source@0.3.0
-	calloop-wayland-source@0.4.1
 	calloop@0.13.0
-	calloop@0.14.5
 	camellia@0.1.0
 	cap-primitives@4.0.3
 	cap-std@4.0.3
@@ -548,7 +546,33 @@ CRATES="
 	schemars_derive@1.2.3
 	scoped-tls@1.0.1
 	scopeguard@1.2.0
-	scx-cadir-model@0.1.0
+	scx-algo@0.5.0
+	scx-base@0.5.0
+	scx-bodyq@0.5.0
+	scx-boolean@0.5.0
+	scx-brep@0.5.0
+	scx-cadir-model@0.5.0
+	scx-cadir@0.5.0
+	scx-check@0.5.0
+	scx-curve@0.5.0
+	scx-forms-model@0.5.0
+	scx-forms@0.5.0
+	scx-hlr@0.5.0
+	scx-make@0.5.0
+	scx-mass@0.5.0
+	scx-mesh@0.5.0
+	scx-num@0.5.0
+	scx-nurbs-surface@0.5.0
+	scx-nurbs@0.5.0
+	scx-p21@0.5.0
+	scx-planar@0.5.0
+	scx-profile@0.5.0
+	scx-record@0.5.0
+	scx-repair@0.5.0
+	scx-ssi@0.5.0
+	scx-step@0.5.0
+	scx-stitch@0.5.0
+	scx-surface@0.5.0
 	sec1@0.7.3
 	secret-service@4.0.0
 	security-framework-sys@2.17.0
@@ -592,8 +616,7 @@ CRATES="
 	smawk@0.3.3
 	smed-client@0.2.1
 	smithay-client-toolkit@0.19.2
-	smithay-client-toolkit@0.20.0
-	smithay-clipboard@0.7.3
+	smithay-clipboard@0.7.2
 	smol_str@0.2.2
 	snafu-derive@0.9.2
 	snafu@0.9.2
@@ -710,9 +733,6 @@ CRATES="
 	wayland-client@0.31.15
 	wayland-csd-frame@0.3.0
 	wayland-cursor@0.31.14
-	wayland-protocols-experimental@20250721.0.1
-	wayland-protocols-misc@0.3.12
-	wayland-protocols-plasma@0.3.12
 	wayland-protocols-wlr@0.3.12
 	wayland-protocols@0.32.13
 	wayland-scanner@0.31.11
@@ -786,9 +806,9 @@ CRATES="
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@4.4.0
-	zbus@5.19.0
+	zbus@5.19.2
 	zbus_macros@4.4.0
-	zbus_macros@5.19.0
+	zbus_macros@5.19.2
 	zbus_names@3.0.0
 	zbus_names@4.3.4
 	zbus_xml@5.2.1
@@ -813,11 +833,11 @@ CRATES="
 	zune-core@0.5.3
 	zune-jpeg@0.5.15
 	zvariant@4.2.0
-	zvariant@5.15.0
+	zvariant@5.15.2
 	zvariant_derive@4.2.0
 	zvariant_derive@5.15.0
 	zvariant_utils@2.1.0
-	zvariant_utils@4.2.0
+	zvariant_utils@4.2.1
 "
 
 declare -A GIT_CRATES=(
@@ -957,7 +977,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-30/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-31/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"
@@ -967,10 +987,4 @@ src_install() {
 	doins -r assets/icons/documents/linux/exports/hicolor
 
 	einstalldocs
-
-	# The upstream notice bundle does not yet include these dependencies.
-	docinto licenses/smartstring
-	dodoc "${ECARGO_VENDOR}/smartstring-1.0.1/LICENCE.md"
-	docinto licenses/scx-cadir-model
-	dodoc "${ECARGO_VENDOR}/scx-cadir-model-0.1.0/"{LICENSE,NOTICE}
 }
