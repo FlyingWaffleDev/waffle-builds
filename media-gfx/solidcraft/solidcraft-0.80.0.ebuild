@@ -88,8 +88,6 @@ CRATES="
 	cadmpeg-core@0.7.13
 	cadmpeg-derive@0.7.13
 	cadmpeg-ir@0.7.13
-	cadmpeg-measure@0.7.13
-	cadmpeg-registry@0.7.13
 	cadmpeg-tessellate@0.7.13
 	calloop-wayland-source@0.3.0
 	calloop@0.13.0
@@ -977,7 +975,7 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "assets/platforms/linux/${app_id}.mime.xml" "${app_id}.xml"
 
-	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2026-12-31/g' \
+	sed -e "s/@VERSION@/${PV}/g" -e 's/@DATE@/2027-01-01/g' \
 		"assets/platforms/linux/${app_id}.metainfo.xml.in" > "${T}/${app_id}.metainfo.xml" || die
 	insinto /usr/share/metainfo
 	doins "${T}/${app_id}.metainfo.xml"

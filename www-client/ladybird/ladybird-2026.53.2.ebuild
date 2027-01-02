@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -492,8 +492,8 @@ RDEPEND="
 	dev-cpp/cpptrace
 	>=dev-cpp/simdutf-9.3.3:=
 	dev-db/sqlite:3
-	>=dev-libs/angle-7258-r3:0=
-	<dev-libs/angle-7259
+	>=dev-libs/angle-8154:0=
+	<dev-libs/angle-8155
 	dev-libs/glib:2
 	~dev-libs/icu-78.3:=
 	dev-libs/libedit
